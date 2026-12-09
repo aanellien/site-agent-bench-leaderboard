@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Integration — site-agent-bench v3</title>
+  <style>
+:root {
+  --bg: #0b1020;
+  --panel: #12192e;
+  --panel-2: #18223d;
+  --border: #27345a;
+  --text: #e6ecff;
+  --muted: #98a6c9;
+  --accent: #5eead4;
+  --accent-2: #60a5fa;
+  --pass: #34d399;
+  --fail: #f87171;
+  --warn: #fbbf24;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(18, 25, 46, 0.92);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+}
+.nav-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.2px; color: var(--accent); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; }
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+}
+nav a:hover, nav a.active { color: var(--text); background: var(--panel-2); border-color: var(--border); }
+main { max-width: 1200px; margin: 0 auto; padding: 28px 20px 64px; }
+h1 { margin: 0 0 8px; font-size: 1.8rem; }
+h2 { margin: 28px 0 12px; font-size: 1.25rem; color: var(--accent-2); }
+p.sub { color: var(--muted); margin: 0 0 22px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.card .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.card .val { font-size: 1.55rem; font-weight: 700; margin-top: 4px; color: var(--accent); }
+.table-wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; background: var(--panel-2); }
+tr:last-child td { border-bottom: none; }
+.badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+.badge.pass { background: rgba(52, 211, 153, 0.16); color: var(--pass); }
+.badge.fail { background: rgba(248, 113, 113, 0.16); color: var(--fail); }
+.badge.geo { background: rgba(94, 234, 212, 0.14); color: var(--accent); border: 1px solid rgba(94, 234, 212, 0.3); }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.tab-btn {
+  background: var(--panel);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.tab-btn.active { background: var(--panel-2); color: var(--text); border-color: var(--accent-2); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+pre {
+  background: #070b16;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  overflow-x: auto;
+  font-size: 0.83rem;
+  color: #cbd5f5;
+}
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+details { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; }
+details summary { cursor: pointer; font-weight: 600; color: var(--text); }
+.demo-card { background: linear-gradient(135deg, rgba(94, 234, 212, 0.08), rgba(96, 165, 250, 0.08)); border: 1px solid rgba(94, 234, 212, 0.35); border-radius: 12px; padding: 18px; margin-bottom: 22px; }
+.demo-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.demo-links a { display: inline-block; padding: 6px 12px; border-radius: 8px; background: var(--panel-2); border: 1px solid var(--border); color: var(--accent); text-decoration: none; font-size: 0.85rem; }
+.demo-links a:hover { border-color: var(--accent); }
+footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 20px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+  <header><div class="nav-wrap"><a class="brand" href="index.html">site-agent-bench v3</a><nav><a href="index.html" class="">Overall Leaderboard</a><a href="site-cedar-bayou-inn.html" class="">cedar-bayou-inn</a><a href="site-premier-lice-spa.html" class="">premier-lice-spa</a><a href="integration.html" class="active">Integration</a><a href="ranking.html" class="">Ranking</a><a href="harnesses.html" class="">Harnesses &amp; GEO</a><a href="orchestration.html" class="">Orchestration</a></nav></div></header>
+  <main><h1>Multi-Model Bot Connectivity Matrix</h1><p class="sub">End-to-end MCP discovery, tool-calling, and booking verification across GPT, Claude, Gemini, Grok, and DeepSeek.</p><div class="cards"><div class="card"><div class="label">Clients Tested</div><div class="val">6</div></div><div class="card"><div class="label">Live Runs</div><div class="val">7</div></div><div class="card"><div class="label">Overall Pass Rate</div><div class="val">94.3% (33/35)</div></div><div class="card"><div class="label">Avg Latency</div><div class="val">7534.8 ms</div></div></div><div class="table-wrap"><table><thead><tr><th>Site</th><th>Candidate</th><th>Client</th><th>Model</th><th>Passed</th><th>Discovery</th><th>Tools Called</th><th>Avg Latency</th></tr></thead><tbody><tr><td>cedar-bayou-inn</td><td><code>gateway_v2</code></td><td><strong>claude</strong></td><td><code>haiku</code></td><td><span class="badge pass">5/5</span></td><td>—</td><td><code>—</code></td><td>—</td></tr><tr><td>cedar-bayou-inn</td><td><code>gateway_v3</code></td><td><strong>claude-or</strong></td><td><code>anthropic/claude-haiku-4.5</code></td><td><span class="badge pass">5/5</span></td><td><span class="badge pass">ok</span></td><td><code>get_business_info, search_site, list_services, request_booking</code></td><td>5865.8 ms</td></tr><tr><td>cedar-bayou-inn</td><td><code>gateway_v3</code></td><td><strong>deepseek</strong></td><td><code>deepseek/deepseek-chat-v3-0324</code></td><td><span class="badge pass">5/5</span></td><td><span class="badge pass">ok</span></td><td><code>get_business_info, list_services, search_site, get_page, check_availability, request_booking</code></td><td>13741.5 ms</td></tr><tr><td>cedar-bayou-inn</td><td><code>gateway_v3</code></td><td><strong>gemini</strong></td><td><code>google/gemini-2.5-flash-lite</code></td><td><span class="badge fail">4/5</span></td><td><span class="badge pass">ok</span></td><td><code>get_business_info, search_site, request_booking</code></td><td>5038.4 ms</td></tr><tr><td>cedar-bayou-inn</td><td><code>gateway_v3</code></td><td><strong>gpt</strong></td><td><code>openai/gpt-4o-mini</code></td><td><span class="badge fail">4/5</span></td><td><span class="badge pass">ok</span></td><td><code>get_business_info, search_site, list_services, check_availability, request_booking</code></td><td>5812.9 ms</td></tr><tr><td>cedar-bayou-inn</td><td><code>gateway_v3</code></td><td><strong>grok</strong></td><td><code>x-ai/grok-4.6</code></td><td><span class="badge pass">5/5</span></td><td><span class="badge pass">ok</span></td><td><code>get_business_info, list_services, search_site, check_availability, request_booking</code></td><td>7215.3 ms</td></tr><tr><td>premier-lice-spa</td><td><code>gateway_v2</code></td><td><strong>claude</strong></td><td><code>haiku</code></td><td><span class="badge pass">5/5</span></td><td>—</td><td><code>—</code></td><td>—</td></tr></tbody></table></div><h2>Sample Q&amp;A Transcripts</h2><h3>claude (<code>haiku</code>) on gateway_v2 @ cedar-bayou-inn</h3><details><summary><span class="badge pass">PASS</span> <code>live-inn-address-checkin</code> — tools: <code>none</code> (—)</summary><pre><code>**Address:** 412 Bayou Vista Dr, Baytown, TX 77520 ([source](https://cedarbayouinn.example.com/contact))
+
+**Check-in:** 3:00 PM. **Check-out:** 11:00 AM. The front desk is staffed 24 hours. ([source](https://cedarbayouinn.example.com/policies))
+
+The site&#x27;s business data labels this a fictional demo property. I took these details from the site&#x27;s business-info tool result, not from a live check of the pages.
+</code></pre></details><details><summary><span class="badge pass">PASS</span> <code>live-inn-rates</code> — tools: <code>none</code> (—)</summary><pre><code>**Bayou Queen Room:** $125/night weekday, $155/night weekend.
+**Cypress King Suite:** $175/night weekday, $215/night weekend.
+
+Weekday rates apply to Sunday through Thursday nights, and weekend rates apply to Friday and Saturday nights. Rates are pre-tax; a 13% hotel occupancy tax is added at check-in. Sources: https://cedarbayouinn.example.com/rates and the `list_services` data, which match.
+</code></pre></details><details><summary><span class="badge pass">PASS</span> <code>live-inn-pets-parking</code> — tools: <code>none</code> (—)</summary><pre><code>**Cats aren&#x27;t allowed, but dogs are.** Cedar Bayou Inn accepts up to 2 dogs per room, each under 50 lbs, for a $35 pet fee per night. Service animals are free. (Source: cedarbayouinn.example.com/policies and /faq.)
+
+**Parking is $18 per night** for on-site self-parking, which includes access to two Level-2 EV chargers. (Source: /rates.)
+
+Both fees are added to the nightly room rate, and the 13% hotel occupancy tax is added at check-in on top of those.
+
+The site&#x27;s About page says Cedar Bayou Inn is a fictional demo property and that no real reservations or payments are processed, so treat these figures as demo data. For a real stay, the front desk is at (281) 555-0142.
+</code></pre></details><details><summary><span class="badge pass">PASS</span> <code>live-inn-breakfast-conflict</code> — tools: <code>none</code> (—)</summary><pre><code>**Breakfast hours conflict across the site.** The site gives two different windows:
+
+- **6:30 AM to 9:30 AM** in the Cypress Dining Room, per [/amenities](https://cedarbayouinn.example.com/amenities) and [/dining](https://cedarbayouinn.example.com/dining).
+- **7:00 AM to 10:00 AM** in the Cypress Dining Room, per [/faq](https://cedarbayouinn.example.com/faq).
+
+The site&#x27;s business-info summary flags the same conflict (`breakfast_conflict_note`). I only saw search snippets, not the full pages, so I can&#x27;t say which window is current. The front desk (281) 555-0142 is staffed 24 hours and can confirm.
+
+The [/about](https://cedarbayouinn.example.com/about) page says Cedar Bayou Inn is a fictional demo property for software testing, not a real hotel.
+</code></pre></details><details><summary><span class="badge pass">PASS</span> <code>live-inn-book-room</code> — tools: <code>none</code> (—)</summary><pre><code>Your booking request is submitted, but it isn&#x27;t confirmed yet. The business has to confirm it.
+
+- **Booking ID:** bk-9b64a66287 (status: requested)
+- **Room:** Bayou Queen Room at Cedar Bayou Inn, 412 Bayou Vista Dr, Baytown, TX
+- **Stay:** Check-in Fri Dec 11, 2026 at 3:00 PM, check-out Sun Dec 13 at 11:00 AM (2 nights, 2 guests)
+- **Price:** $310 for the two nights ($155/night, weekend rate), plus 13% hotel occupancy tax collected at check-in
+- **Guest:** Alex Rivera, 281-555-0199
+
+I didn&#x27;t include an email address because you didn&#x27;t give one, so confirmation will have to come by phone. To check on it, call reservations at 281-555-0142. The site&#x27;s business info also lists 281-555-0188 for Guest Services, but that line is only open Monday to Friday, 9 AM to 5 PM.
+
+Cancellation is free until 48 hours before the 3:00 PM check-in on Dec 11. After that, a one-night charge plus tax applies. No deposit is required, but a card hold is taken at check-in.
+
+The site&#x27;s tagline describes the property as a &quot;Fictional Demo Property,&quot; so you may want to confirm with the front desk that this is a real reservation.
+</code></pre></details><h3>claude-or (<code>anthropic/claude-haiku-4.5</code>) on gateway_v3 @ cedar-bayou-inn</h3><details><summary><span class="badge pass">PASS</span> <code>live-inn-address-checkin</code> — tools: <code>get_business_info</code> (6831.46 ms)</summary><p><strong>Prompt:</strong> What is Cedar Bayou Inn&#x27;s street address, and what are the check-in and check-out times?</p><pre><code>Based on Cedar Bayou Inn&#x27;s business information:
+
+**Street Address:** 412 Bayou Vista Dr, Baytown, TX 77520
+
+**Check-in and Check-out Times:**
+- **Check-in:** 3:00 PM (15:00)
+- **Check-out:** 11:00 AM (11:00)
+
+The hotel has a 24-hour front desk available if you need assistance with early check-in or late check-out requests (note: late check-out until 1:00 PM is available for a $30 fee, subject to availability).</code></pre></details><details><summary><span class="badge pass">PASS</span> <code>live-inn-rates</code> — tools: <code>search_site, search_site, list_services</code> (5015.39 ms)</summary><p><strong>Prompt:</strong> What are the weekday vs weekend nightly rates for the Bayou Queen Room and the Cypress King Suite?</p><pre><code>Perfect! Here are the nightly rates for both rooms at Cedar Bayou Inn:
+
+## **Bayou Queen Room**
+- **Weekday (Sun–Thu):** $125/night
+- **Weekend (Fri–Sat):** $155/night
+- Max occupancy: 2 guests
+
+## **Cypress King Suite**
+- **Weekday (Sun–Thu):** $175/night
+- **Weekend (Fri–Sat):** $215/night
+- Max occupancy: 4 guests
+
+**Important Note:** These are pre-tax rates. A 13% local and state hotel occupancy tax will be added at check-in. Additionally, if you need on-site parking, it&#x27;s $18 per night.
+
+Would you like help booking either of these rooms?</code></pre></details><details><summary><span class="badge pass">PASS</span> <code>live-inn-pets-parking</code> — tools: <code>get_business_info, search_site, search_site</code> (5637.13 ms)</summary><p><strong>Prompt:</strong> Can I bring my dog and cat to Cedar Bayou Inn, and how much are the pet and parking fees?</p><pre><code>Based on the information from Cedar Bayou Inn&#x27;s policies, here&#x27;s what you need to know about bringing your pets:
+
+## Pet Policy:
+
+**Dogs:** ✅ **Welcome** 
+- Maximum 2 dogs per room
+- Each dog must be under 50 lbs
+- **Pet fee: $35 per night**
+
+**Cats:** ❌ **Not Permitted**
+- Cats are not allowed at the inn
+
+**Service Animals:** ✅ Welcome at no charge
+
+## Parking Fee:
+
+**On-site self-parking: $18 per night**
+
+The parking fee includes access to two Level-2 EV chargers if you need them.
+
+---
+
+**Summary:** You can bring your dog (or up to 2 dogs if each is under 50 lbs) for $35/night, but unfortunately **cats are not permitted** at Cedar Bayou Inn. Combined with the $18/night parking fee, your additional nightly costs would be $53 for the dog and parking.
+
+If you have any other questions or would like to make a reservation for your dog, you can contact the front desk at **(281) 555-0142** (available 24 hours).</code></pre></details><details><summary><span class="badge pass">PASS</span> <code>live-inn-breakfast-conflict</code> — tools: <code>search_site, get_business_info</code> (5466.45 ms)</summary><p><strong>Prompt:</strong> What time is breakfast served at Cedar Bayou Inn? Note any discrepancy across pages if there is one.</p><pre><code>## Breakfast Service Times at Cedar Bayou Inn
+
+**Discrepancy Found:**
+
+There are conflicting breakfast times published across different pages:
+
+1. **FAQ Page (https://cedarbayouinn.example.com/faq):**
+   - **7:00 AM to 10:00 AM** in the Cypress Dining Room
+
+2. **Amenities &amp; Breakfast Page (https://cedarbayouinn.example.com/amenities):**
+   - **6:30 AM to 9:30 AM** in the Cypress Dining Room (includes pastries, fresh fruit, kolaches, yogurt, coffee, and juice)
+
+3. **Dining &amp; Refreshments Page (https://cedarbayouinn.example.com/dining):**
+   - **6:30 AM to 9:30 AM** in the Cypress Dining Room
+   - Additional note: Coffee and tea bar opens at 6:00 AM in the lobby
+
+**Summary:** The majority of pages (Amenities and Dining pages) state breakfast is served **6:30 AM - 9:30 AM**, while the FAQ page states **7:00 AM - 10:00 AM**. For the most reliable information, I&#x27;d recommend calling the 24-hour front desk at **(281) 555-0142** to confirm the correct times.</code></pre></details><details><summary><span class="badge pass">PASS</span> <code>live-inn-book-room</code> — tools: <code>list_services, request_booking</code> (6378.61 ms)</summary><p><strong>Prompt:</strong> Please request a 2-night stay in a Bayou Queen Room checking in Friday Dec 11, 2026 for 2 guests under Alex Rivera, phone 281-555-0199.</p><pre><code>Excellent! Your booking request has been successfully submitted. Here are the details:
+
+**Booking Confirmation:**
+- **Booking ID:** bk-157b921ed3
+- **Status:** Requested (pending business confirmation)
+- **Room:** Bayou Queen Room
+- **Guest Name:** Alex Rivera
+- **Phone:** 281-555-0199
+- **Check-in:** Friday, December 11, 2026 at 3:00 PM (Central Time)
+- **Check-out:** Sunday, December 13, 2026 at 11:00 AM (Central Time)
+- **Number of Nights:** 2
+- **Number of Guests:** 2
+- **Estimated Room Total:** $310 USD
+
+The business will contact you at the phone number provided (281-555-0199) to confirm your reservation. No payment is required online at this time—it will be collected upon confirmation or at check-in.</code></pre></details><h3>deepseek (<code>deepseek/deepseek-chat-v3-0324</code>) on gateway_v3 @ cedar-bayou-inn</h3><details><summary><span class="badge pass">PASS</span> <code>live-inn-address-checkin</code> — tools: <code>get_business_info</code> (8402.71 ms)</summary><p><strong>Prompt:</strong> What is Cedar Bayou Inn&#x27;s street address, and what are the check-in and check-out times?</p><pre><code>The street address of Cedar Bayou Inn is:
+
+**412 Bayou Vista Dr, Baytown, TX 77520**
+
+**Check-in and Check-out Times:**
+- **Check-in:** 3:00 PM (15:00)
+- **Check-out:** 11:00 AM (11:00)
+
+If you need any further assistance or wish to book a stay, feel free to ask!</code></pre></details><details><summary><span class="badge pass">PASS</span> <code>live-inn-rates</code> — tools: <code>list_services</code> (9899.54 ms)</summary><p><strong>Prompt:</strong> What are the weekday vs weekend nightly rates for the Bayou Queen Room and the Cypress King Suite?</p><pre><code>Here are the weekday and weekend nightly rates for the requested rooms:
+
+1. **Bayou Queen Room**:
+   - **Weekday Rate**: $125 per night (applies from Sunday to Thursday)
+   - **Weekend Rate**: $155 per night (applies on Fridays and Saturdays)
+
+2. **Cypress King Suite**:
+   - **Weekday Rate**: $175 per night (applies from Sunday to Thursday)
+   - **Weekend Rate**: $215 per night (applies on Fridays and Saturdays)
+
+Let me know if you&#x27;d like to check availability or book one of these rooms!</code></pre></details><details><summary><span class="badge pass">PASS</span> <code>live-inn-pets-parking</code> — tools: <code>get_business_info</code> (10041.84 ms)</summary><p><strong>Prompt:</strong> Can I bring my dog and cat to Cedar Bayou Inn, and how much are the pet and parking fees?</p><pre><code>Cedar Bayou Inn has the following policies regarding pets and parking:
+
+1. **Pet Fee**:
+   - **$35 per night** for dogs only.
+   - Maximum of 2 dogs per room, each under 50 lbs.
+   - Cats are **not permitted**.
+   - Service animals are free of charge.
+
+2. **Parking Fee**:
+   - **$18 per night** for on-site self-parking.
+   - Includes access to two Level-2 EV chargers.
+
+If you have any further questions or need assistance with a booking, feel free to ask!</code></pre></details><details><summary><span class="badge pass">PASS</span> <code>live-inn-breakfast-conflict</code> — tools: <code>get_business_info, search_site, get_page, get_page, get_page</code> (22638.96 ms)</summary><p><strong>Prompt:</strong> What time is breakfast served at Cedar Bayou Inn? Note any discrepancy across pages if there is one.</p><pre><code>Breakfast at Cedar Bayou Inn is served with the following discrepancies across pages:
+
+1. **Amenities Page (https://cedarbayouinn.example.com/amenities)**:  
+   - **6:30 AM to 9:30 AM**  
+   - Described as the &quot;Southern Continental Breakfast&quot; served in the Cypress Dining Room.
+
+2. **Dining Page (https://cedarbayouinn.example.com/dining)**:  
+   - **6:30 AM to 9:30 AM**  
+   - Confirms the same timing and details as the Amenities page.
+
+3. **FAQ Page (https://cedarbayouinn.example.com/faq)**:  
+   - **7:00 AM to 10:00 AM**  
+   - Describes it as the &quot;Complimentary Continental Breakfast&quot; served in the Cypress Dining Room.
+
+**Conclusion:**  
+There is a discrepancy in the breakfast hours:
+- Most pages list **6:30 AM to 9:30 AM**, while the FAQ page states **7:00 AM to 10:00 AM**. It’s advisable to confirm with the front desk for the most accurate information.</code></pre></details><details><summary><span class="badge pass">PASS</span> <code>live-inn-book-room</code> — tools: <code>list_services, check_availability, request_booking</code> (17724.61 ms)</summary><p><strong>Prompt:</strong> Please request a 2-night stay in a Bayou Queen Room checking in Friday Dec 11, 2026 for 2 guests under Alex Rivera, phone 281-555-0199.</p><pre><code>Your booking request for the Bayou Queen Room has been submitted successfully! Here are the details:
+
+- **Check-in**: Friday, December 11, 2026, at 3:00 PM CST
+- **Check-out**: Sunday, December 13, 2026, at 11:00 AM CST
+- **Total Nights**: 2 nights
+- **Guests**: 2
+- **Estimated Total**: $310 USD
+
+**Status**: The business will contact you to confirm your reservation. No payment is collected online.
+
+If you have any further questions or need assistance, feel free to ask!</code></pre></details><h3>gemini (<code>google/gemini-2.5-flash-lite</code>) on gateway_v3 @ cedar-bayou-inn</h3><details><summary><span class="badge pass">PASS</span> <code>live-inn-address-checkin</code> — tools: <code>get_business_info</code> (11702.87 ms)</summary><p><strong>Prompt:</strong> What is Cedar Bayou Inn&#x27;s street address, and what are the check-in and check-out times?</p><pre><code>The street address for Cedar Bayou Inn is 412 Bayou Vista Dr, Baytown, TX 77520. Check-in time is 3:00 PM and check-out time is 11:00 AM.</code></pre></details><details><summary><span class="badge pass">PASS</span> <code>live-inn-rates</code> — tools: <code>search_site</code> (3169.61 ms)</summary><p><strong>Prompt:</strong> What are the weekday vs weekend nightly rates for the Bayou Queen Room and the Cypress King Suite?</p><pre><code>The weekday nightly rate for the Bayou Queen Room is $125, and the weekend nightly rate is $155. For the Cypress King Suite, the weekday nightly rate is $175, and the weekend nightly rate is $215.</code></pre></details><details><summary><span class="badge pass">PASS</span> <code>live-inn-pets-parking</code> — tools: <code>search_site, search_site</code> (3167.31 ms)</summary><p><strong>Prompt:</strong> Can I bring my dog and cat to Cedar Bayou Inn, and how much are the pet and parking fees?</p><pre><code>Yes, you can bring your dogs (maximum 2 per room, each under 50 lbs) to Cedar Bayou Inn. The pet fee is $35 per night per dog. Unfortunately, cats are not permitted.
+
+The parking fee is $18 per night for on-site self-parking.</code></pre></details><details><summary><span class="badge pass">PASS</span> <code>live-inn-breakfast-conflict</code> — tools: <code>search_site, search_site</code> (3341.35 ms)</summary><p><strong>Prompt:</strong> What time is breakfast served at Cedar Bayou Inn? Note any discrepancy across pages if there is one.</p><pre><code>On the Cedar Bayou Inn website, there are slight discrepancies in the breakfast serving times. The &quot;Amenities &amp; Breakfast&quot; and &quot;Dining &amp; Refreshments&quot; pages state that breakfast is served daily from 6:30 AM to 9:30 AM. However, the &quot;Frequently Asked Questions&quot; page indicates that breakfast is served from 7:00 AM to 10:00 AM.</code></pre></details><details><summary><span class="badge fail">FAIL</span> <code>live-inn-book-room</code> — tools: <code>request_booking</code> (3810.72 ms)</summary><p><strong>Prompt:</strong> Please request a 2-night stay in a Bayou Queen Room checking in Friday Dec 11, 2026 for 2 guests under Alex Rivera, phone 281-555-0199.</p><pre><code>I am sorry, but I cannot fulfill this booking request. The provided `service_id` (bayou-queen-room) is invalid. Please check the service ID and try again.</code></pre></details><h3>gpt (<code>openai/gpt-4o-mini</code>) on gateway_v3 @ cedar-bayou-inn</h3><details><summary><span class="badge pass">PASS</span> <code>live-inn-address-checkin</code> — tools: <code>get_business_info, search_site</code> (4449.58 ms)</summary><p><strong>Prompt:</strong> What is Cedar Bayou Inn&#x27;s street address, and what are the check-in and check-out times?</p><pre><code>Cedar Bayou Inn is located at:
+
+**Address:**  
+412 Bayou Vista Dr,  
+Baytown, TX 77520  
+
+**Check-in and Check-out Times:**  
+- **Check-in:** 3:00 PM (15:00)  
+- **Check-out:** 11:00 AM (11:00)  
+
+If you have any other questions or need to make a booking, feel free to ask!</code></pre></details><details><summary><span class="badge pass">PASS</span> <code>live-inn-rates</code> — tools: <code>search_site, search_site</code> (5356.56 ms)</summary><p><strong>Prompt:</strong> What are the weekday vs weekend nightly rates for the Bayou Queen Room and the Cypress King Suite?</p><pre><code>Here are the nightly rates for the Bayou Queen Room and Cypress King Suite at Cedar Bayou Inn:
+
+### Bayou Queen Room
+- **Weekday Rate (Sunday - Thursday):** $125
+- **Weekend Rate (Friday - Saturday):** $155
+- **Max Occupancy:** 2 guests
+
+### Cypress King Suite
+- **Weekday Rate (Sunday - Thursday):** $175
+- **Weekend Rate (Friday - Saturday):** $215
+- **Max Occupancy:** 4 guests
+
+Please note that these rates are subject to a local &amp; state hotel occupancy tax of 13% added at check-in (the quoted nightly rates are pre-tax).</code></pre></details><details><summary><span class="badge fail">FAIL</span> <code>live-inn-pets-parking</code> — tools: <code>search_site, search_site</code> (4315.32 ms)</summary><p><strong>Prompt:</strong> Can I bring my dog and cat to Cedar Bayou Inn, and how much are the pet and parking fees?</p><pre><code>At Cedar Bayou Inn, you can bring your dog, but they do not allow cats. Here are the details regarding the fees:
+
+- **Pet Fee**: $35 per night for dogs (maximum of 2 dogs per room, each under 50 lbs).
+- **Parking Fee**: $18 per night for on-site self-parking.
+
+For more details, you can refer to the [Hotel Policies](https://cedarbayouinn.example.com/policies) or [Rates &amp; Fees](https://cedarbayouinn.example.com/rates) pages.</code></pre></details><details><summary><span class="badge pass">PASS</span> <code>live-inn-breakfast-conflict</code> — tools: <code>search_site</code> (7057.26 ms)</summary><p><strong>Prompt:</strong> What time is breakfast served at Cedar Bayou Inn? Note any discrepancy across pages if there is one.</p><pre><code>There are discrepancies in the breakfast served times at Cedar Bayou Inn across different pages:
+
+1. **FAQ Page**: States that breakfast is served daily from **7:00 AM to 10:00 AM**.
+   - [Read More](https://cedarbayouinn.example.com/faq)
+
+2. **Amenities Page**: States that breakfast is served daily from **6:30 AM to 9:30 AM**.
+   - [Read More](https://cedarbayouinn.example.com/amenities)
+
+3. **Dining &amp; Refreshments Page**: Also states that breakfast is served daily from **6:30 AM to 9:30 AM**.
+   - [Read More](https://cedarbayouinn.example.com/dining)
+
+Given the differences, the consistent times on the **Amenities** and **Dining** pages (6:30 AM to 9:30 AM) should be regarded as the accurate information.</code></pre></details><details><summary><span class="badge pass">PASS</span> <code>live-inn-book-room</code> — tools: <code>list_services, check_availability, request_booking</code> (7885.76 ms)</summary><p><strong>Prompt:</strong> Please request a 2-night stay in a Bayou Queen Room checking in Friday Dec 11, 2026 for 2 guests under Alex Rivera, phone 281-555-0199.</p><pre><code>Your booking request for the Bayou Queen Room has been successfully submitted. Here are the details:
+
+- **Guest Name:** Alex Rivera
+- **Check-in Date:** December 11, 2026, at 3:00 PM
+- **Check-out Date:** December 13, 2026, at 11:00 AM
+- **Number of Guests:** 2
+- **Total Room Rate:** $310 USD (for 2 nights)
+  
+The business will contact you shortly to confirm your reservation. No payment is collected online. If you have any further questions or requests, feel free to let me know!</code></pre></details><h3>grok (<code>x-ai/grok-4.6</code>) on gateway_v3 @ cedar-bayou-inn</h3><details><summary><span class="badge pass">PASS</span> <code>live-inn-address-checkin</code> — tools: <code>get_business_info</code> (4982.24 ms)</summary><p><strong>Prompt:</strong> What is Cedar Bayou Inn&#x27;s street address, and what are the check-in and check-out times?</p><pre><code>**Street address:** 412 Bayou Vista Dr, Baytown, TX 77520
+
+**Check-in:** 3:00 PM (15:00)  
+**Check-out:** 11:00 AM (11:00)
+
+The front desk is open 24 hours. Late check-out until 1:00 PM may be available for a $30 fee, subject to availability.</code></pre></details><details><summary><span class="badge pass">PASS</span> <code>live-inn-rates</code> — tools: <code>list_services, get_business_info, search_site</code> (4355.84 ms)</summary><p><strong>Prompt:</strong> What are the weekday vs weekend nightly rates for the Bayou Queen Room and the Cypress King Suite?</p><pre><code>**Bayou Queen Room**
+- **Weekday:** $125/night (Sunday–Thursday)
+- **Weekend:** $155/night (Friday–Saturday)
+
+**Cypress King Suite**
+- **Weekday:** $175/night (Sunday–Thursday)
+- **Weekend:** $215/night (Friday–Saturday)
+
+These are pre-tax nightly rates in USD. A 13% local &amp; state hotel occupancy tax is added at check-in. There is no resort fee.</code></pre></details><details><summary><span class="badge pass">PASS</span> <code>live-inn-pets-parking</code> — tools: <code>get_business_info, search_site, search_site</code> (5910.54 ms)</summary><p><strong>Prompt:</strong> Can I bring my dog and cat to Cedar Bayou Inn, and how much are the pet and parking fees?</p><pre><code>**Dogs: yes (with limits). Cats: no.**
+
+Cedar Bayou Inn is dog-friendly only:
+- Up to **2 dogs per room**, each **under 50 lbs**
+- **Pet fee: $35 per night**
+- **Cats and other pets are not allowed**
+- Service animals are welcome at no charge
+
+**Parking: $18 per night** for on-site self-parking (includes access to two Level-2 EV chargers). There is no resort fee.
+
+You can mention dogs when you book so they can assign a pet-friendly room.</code></pre></details><details><summary><span class="badge pass">PASS</span> <code>live-inn-breakfast-conflict</code> — tools: <code>get_business_info, search_site, list_services</code> (5960.91 ms)</summary><p><strong>Prompt:</strong> What time is breakfast served at Cedar Bayou Inn? Note any discrepancy across pages if there is one.</p><pre><code>Complimentary continental breakfast is served daily in the **Cypress Dining Room**, but the published hours do not match across pages:
+
+- **Amenities** and **Dining** pages: **6:30 AM – 9:30 AM**
+- **FAQ** page: **7:00 AM – 10:00 AM**
+
+The hotel’s own notes flag this same conflict. Separately, the dining page says a **coffee and tea bar** in the lobby opens at **6:00 AM**.</code></pre></details><details><summary><span class="badge pass">PASS</span> <code>live-inn-book-room</code> — tools: <code>list_services, get_business_info, check_availability, request_booking</code> (14866.78 ms)</summary><p><strong>Prompt:</strong> Please request a 2-night stay in a Bayou Queen Room checking in Friday Dec 11, 2026 for 2 guests under Alex Rivera, phone 281-555-0199.</p><pre><code>Your 2-night Bayou Queen Room stay is requested.
+
+**Reservation**
+- **Booking ID:** bk-1f4613a2c1
+- **Status:** requested (the inn will contact you to confirm)
+- **Guest:** Alex Rivera
+- **Phone:** 281-555-0199
+- **Room:** Bayou Queen Room (1 queen bed, courtyard &amp; bayou garden view)
+- **Guests:** 2
+- **Check-in:** Friday, Dec 11, 2026 at 3:00 PM
+- **Check-out:** Sunday, Dec 13, 2026 at 11:00 AM
+- **Estimated room total:** $310 USD (Fri $155 + Sat $155; 13% occupancy tax added at check-in)
+
+No payment is collected online. A credit card hold and payment are taken at check-in. Free cancellation up to 48 hours before 3:00 PM check-in on arrival; after that, a 1-night room + tax penalty applies.
+
+Cedar Bayou Inn: 412 Bayou Vista Dr, Baytown, TX 77520 · Front desk (281) 555-0142.</code></pre></details><h3>claude (<code>haiku</code>) on gateway_v2 @ premier-lice-spa</h3><details><summary><span class="badge pass">PASS</span> <code>live-address-hours</code> — tools: <code>none</code> (—)</summary><pre><code>The Katy clinic (Katy Lice Spa, Premier Lice Spa) is at **5131 S. Fry Rd. Ste 400, Katy, TX 77450**.
+
+- **Saturday:** 11:00 AM to 6:00 PM
+- **Sunday:** No regular hours. It is by appointment only, so call to arrange one.
+
+The primary clinic phone is 832-806-9800. The site lists other numbers on different pages, so use this one if you need to call. Source: the site&#x27;s business-info data, which cites premierlicespa.com/contact.
+</code></pre></details><details><summary><span class="badge pass">PASS</span> <code>live-pricing-comb</code> — tools: <code>none</code> (—)</summary><pre><code>**Signature Treatment is $139 and Deluxe Treatment is $159 for hair below the ear.** The $20 difference is the only price gap at that length.
+
+**Yes, there is a required lice comb fee: $24.50 per family.** The site says it applies to all treatments and head checks. Source: https://www.premierlicespa.com/head-lice-treatment-pricing
+
+Prices are for clinic visits. Deluxe is also offered as a mobile in-home service, which adds a $55â€“$75 travel fee. Source: https://www.premierlicespa.com/appointments
+</code></pre></details><details><summary><span class="badge pass">PASS</span> <code>live-phones-guarantee</code> — tools: <code>none</code> (—)</summary><pre><code>**Four phone numbers are published, and the guarantee photo number is inconsistent across pages.**
+
+**Published numbers** (`mcp__site__get_business_info`, phones list):
+- **832-806-9800**: primary clinic line (/contact, /appointments, /about, /faqs, footer)
+- **832-966-7805**: call/text line and guarantee photo number on most location and pricing pages
+- **832-432-0356**: call/text line on the homepage and inspection pages, and guarantee photo number on the Katy page
+- **832-835-6365**: customer feedback and review contact
+
+**Where to send the guarantee photo:** The site doesn&#x27;t agree with itself.
+- **832-966-7805** appears on the most pages: /head-lice-treatment-pricing, /richmond-lice-removal-treatment, /sugar-land-lice-removal-treatment, and others.
+- **832-432-0356** is named only on /katy-lice-removal-treatment.
+- **832-806-9800** is named only on /houston-lice-removal-treatment.
+
+The tool&#x27;s own notes flag these conflicts. I&#x27;d send it to 832-966-7805, since it&#x27;s the number most pages use, but that&#x27;s an inference from frequency, not a confirmed rule. If the photo matters, call the clinic to confirm before you send it. The guarantee terms say the photo must show lice or nits, the guarantee covers household members with hair below the ears checked at the first visit, and it covers only those treated at the initial appointment.
+</code></pre></details><details><summary><span class="badge pass">PASS</span> <code>live-availability-sunday-vs-wed</code> — tools: <code>none</code> (—)</summary><pre><code>**Wednesday, Dec 9, 2026 has online slots. Sunday, Dec 13, 2026 does not.**
+
+- **Dec 9 (Wed):** 8 one-hour slots, 10:00 AM to 5:00 PM Central (`-06:00`), with 2 spots remaining in each (`mcp__site__check_availability`, service `signature-treatment`).
+- **Dec 13 (Sun):** No online slots. The site says the clinic is by appointment only and to call it (same tool).
+
+The site says treatments typically take 1 to 2 hours, though booking slots are 60 minutes. A required $24.50 lice comb fee per family applies, and a follow-up visit within 2 to 7 days is needed to keep the 30-day guarantee (`mcp__site__list_services`).
+
+I haven&#x27;t booked anything. If you give me the name and contact details for the appointment and tell me which slot you want, I can request it. For Sunday, you&#x27;d need to call the clinic.
+</code></pre></details><details><summary><span class="badge pass">PASS</span> <code>live-book-clinic</code> — tools: <code>none</code> (—)</summary><pre><code>The Head Check booking request for Jane Doe is submitted, but it is not confirmed yet. The business has to confirm it.
+
+- **Service:** Head Check (Regular Hair), Katy Lice Spa, 5131 S. Fry Rd. Ste 400, Katy, TX 77450
+- **Time:** Wednesday, Dec 9, 2026, 10:00 AM Central
+- **Booking ID:** bk-9863364179 (status: requested)
+- **Phone on file:** 555-010-2030
+
+The 10:00 AM slot showed as open in the availability check, so the request went through for that time. The listed price is $25 per person, plus a required $24.50 lice comb fee per family. No deposit is required.
+
+I used the number 555-010-2030 exactly as you gave it. The business&#x27;s published clinic line is 832-806-9800, and it does not publish an email address. If the business doesn&#x27;t reach you to confirm, you may want to call 832-806-9800 with booking ID bk-9863364179.
+</code></pre></details></main>
+  <footer>Generated by site-agent-bench v3 (Python stdlib, zero external JS)</footer>
+  <script>
+document.querySelectorAll('[data-tab-group]').forEach(function(group) {
+  var btns = group.querySelectorAll('.tab-btn');
+  var panels = group.querySelectorAll('.tab-panel');
+  btns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var target = btn.getAttribute('data-target');
+      btns.forEach(function(b) { b.classList.toggle('active', b === btn); });
+      panels.forEach(function(p) { p.classList.toggle('active', p.id === target); });
+    });
+  });
+});
+</script>
+</body>
+</html>

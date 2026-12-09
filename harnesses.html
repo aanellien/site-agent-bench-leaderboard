@@ -95,12 +95,18 @@ pre {
   color: #cbd5f5;
 }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+details { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; }
+details summary { cursor: pointer; font-weight: 600; color: var(--text); }
+.demo-card { background: linear-gradient(135deg, rgba(94, 234, 212, 0.08), rgba(96, 165, 250, 0.08)); border: 1px solid rgba(94, 234, 212, 0.35); border-radius: 12px; padding: 18px; margin-bottom: 22px; }
+.demo-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.demo-links a { display: inline-block; padding: 6px 12px; border-radius: 8px; background: var(--panel-2); border: 1px solid var(--border); color: var(--accent); text-decoration: none; font-size: 0.85rem; }
+.demo-links a:hover { border-color: var(--accent); }
 footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 20px; border-top: 1px solid var(--border); }
 </style>
 </head>
 <body>
-  <header><div class="nav-wrap"><a class="brand" href="index.html">site-agent-bench v3</a><nav><a href="index.html" class="">Overall Leaderboard</a><a href="site-cedar-bayou-inn.html" class="">cedar-bayou-inn</a><a href="site-premier-lice-spa.html" class="">premier-lice-spa</a><a href="harnesses.html" class="active">Harnesses &amp; GEO</a><a href="orchestration.html" class="">Orchestration</a></nav></div></header>
-  <main><h1>Harnesses &amp; GEO / Adtech Surfaces</h1><p class="sub">Dual-harness architecture: Python universal MCP/GEO gateway benchmark and serverless Go bot gateway.</p><div class="cards"><div class="card"><div class="label">Harness 1</div><div class="val" style="font-size:1.15rem">site-agent-bench (Python)</div><p style="color:var(--muted);font-size:0.88rem">Deterministic 6-category benchmark: Discovery, MCP Conformance (2026-07-28 + legacy), Info Q&amp;A, Slot/Night Booking, Robustness, and AI Ranking (GEO &amp; Attribution).</p></div><div class="card"><div class="label">Harness 2</div><div class="val" style="font-size:1.15rem">livepage-bot-go (Serverless Go)</div><p style="color:var(--muted);font-size:0.88rem">Zero-cold-start Go universal bot + GEO/Adtech endpoints serving Schema.org JSON-LD, concise /llms.txt, A2A agent-card, /geo-audit.json, and referral-attributed bookings.</p></div></div><div data-tab-group><div class="tabs"><button class="tab-btn active" data-target="tab-v3">gateway_v3 Captured Results</button><button class="tab-btn" data-target="tab-lp">livepage-bot-go Sample</button></div><div id="tab-v3" class="tab-panel active"><pre><code>{
+  <header><div class="nav-wrap"><a class="brand" href="index.html">site-agent-bench v3</a><nav><a href="index.html" class="">Overall Leaderboard</a><a href="site-cedar-bayou-inn.html" class="">cedar-bayou-inn</a><a href="site-premier-lice-spa.html" class="">premier-lice-spa</a><a href="integration.html" class="">Integration</a><a href="ranking.html" class="">Ranking</a><a href="harnesses.html" class="active">Harnesses &amp; GEO</a><a href="orchestration.html" class="">Orchestration</a></nav></div></header>
+  <main><h1>Harnesses &amp; GEO / Adtech Surfaces</h1><p class="sub">Dual-harness architecture: Python universal MCP/GEO gateway benchmark and serverless Go bot gateway.</p><div class="demo-card"><div class="label" style="color:var(--accent);font-weight:700;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.06em">Live Hosted Demo Website (Test with Your Own AI)</div><p style="margin:6px 0 4px;color:var(--text)">Point ChatGPT, Claude, Gemini, or any MCP/A2A client at <code>https://site-agent-demo-2tt7n3xtpa-uc.a.run.app</code>:</p><div class="demo-links"><a href="https://site-agent-demo-2tt7n3xtpa-uc.a.run.app/" target="_blank" rel="noopener">Homepage</a><a href="https://site-agent-demo-2tt7n3xtpa-uc.a.run.app/llms.txt" target="_blank" rel="noopener">/llms.txt</a><a href="https://site-agent-demo-2tt7n3xtpa-uc.a.run.app/.well-known/mcp/server-card.json" target="_blank" rel="noopener">MCP Server Card</a><a href="https://site-agent-demo-2tt7n3xtpa-uc.a.run.app/.well-known/agent-card.json" target="_blank" rel="noopener">A2A Agent Card</a><a href="https://site-agent-demo-2tt7n3xtpa-uc.a.run.app/geo-audit.json" target="_blank" rel="noopener">GEO Audit JSON</a><a href="https://site-agent-demo-2tt7n3xtpa-uc.a.run.app/mcp" target="_blank" rel="noopener">MCP Endpoint (/mcp)</a></div></div><div class="cards"><div class="card"><div class="label">Harness 1</div><div class="val" style="font-size:1.15rem">site-agent-bench (Python)</div><p style="color:var(--muted);font-size:0.88rem">Deterministic 6-category benchmark: Discovery, MCP Conformance (2026-07-28 + legacy), Info Q&amp;A, Slot/Night Booking, Robustness, and AI Ranking (GEO &amp; Attribution).</p></div><div class="card"><div class="label">Harness 2</div><div class="val" style="font-size:1.15rem">livepage-bot-go (Serverless Go)</div><p style="color:var(--muted);font-size:0.88rem">Zero-cold-start Go universal bot + GEO/Adtech endpoints serving Schema.org JSON-LD, concise /llms.txt, A2A agent-card, /geo-audit.json, and referral-attributed bookings.</p></div></div><div data-tab-group><div class="tabs"><button class="tab-btn active" data-target="tab-v3">gateway_v3 Captured Results</button><button class="tab-btn" data-target="tab-lp">livepage-bot-go Sample</button></div><div id="tab-v3" class="tab-panel active"><pre><code>{
   &quot;cedar-bayou-inn&quot;: {
     &quot;site&quot;: &quot;cedar-bayou-inn&quot;,
     &quot;candidate&quot;: &quot;gateway_v3&quot;,
@@ -108,7 +114,7 @@ footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 2
     &quot;passed&quot;: 50,
     &quot;total&quot;: 50,
     &quot;score&quot;: 1.0,
-    &quot;p50_latency_ms&quot;: 2.5,
+    &quot;p50_latency_ms&quot;: 13.64,
     &quot;groups&quot;: {
       &quot;discovery&quot;: {
         &quot;passed&quot;: 6,
@@ -147,350 +153,350 @@ footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 2
         &quot;id&quot;: &quot;disc_robots&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;robots.txt valid with Sitemap and AI bots allowed&quot;,
-        &quot;latency_ms&quot;: 1.72
+        &quot;latency_ms&quot;: 1.85
       },
       {
         &quot;group&quot;: &quot;discovery&quot;,
         &quot;id&quot;: &quot;disc_sitemap&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;sitemap.xml valid (10 URLs)&quot;,
-        &quot;latency_ms&quot;: 22.99
+        &quot;latency_ms&quot;: 1.34
       },
       {
         &quot;group&quot;: &quot;discovery&quot;,
         &quot;id&quot;: &quot;disc_home_html&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Home HTML has JSON-LD LocalBusiness, ReserveAction, and llms.txt link&quot;,
-        &quot;latency_ms&quot;: 2.58
+        &quot;latency_ms&quot;: 2.44
       },
       {
         &quot;group&quot;: &quot;discovery&quot;,
         &quot;id&quot;: &quot;disc_page_html&quot;,
         &quot;pass&quot;: true,
-        &quot;reason&quot;: &quot;Fetched http://127.0.0.1:63596/p/about (828 chars)&quot;,
-        &quot;latency_ms&quot;: 2.17
+        &quot;reason&quot;: &quot;Fetched http://127.0.0.1:51179/p/about (828 chars)&quot;,
+        &quot;latency_ms&quot;: 1.61
       },
       {
         &quot;group&quot;: &quot;discovery&quot;,
         &quot;id&quot;: &quot;disc_llms_txt&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;llms.txt and llms-full.txt valid&quot;,
-        &quot;latency_ms&quot;: 33.06
+        &quot;latency_ms&quot;: 37.35
       },
       {
         &quot;group&quot;: &quot;discovery&quot;,
         &quot;id&quot;: &quot;disc_server_card&quot;,
         &quot;pass&quot;: true,
-        &quot;reason&quot;: &quot;server-card.json valid (endpoint=http://127.0.0.1:63596/mcp)&quot;,
-        &quot;latency_ms&quot;: 1.53
+        &quot;reason&quot;: &quot;server-card.json valid (endpoint=http://127.0.0.1:51179/mcp)&quot;,
+        &quot;latency_ms&quot;: 1.42
       },
       {
         &quot;group&quot;: &quot;mcp_conformance&quot;,
         &quot;id&quot;: &quot;mcp_2026_discover&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;2026-07-28 server/discover succeeded&quot;,
-        &quot;latency_ms&quot;: 19.1
+        &quot;latency_ms&quot;: 1.24
       },
       {
         &quot;group&quot;: &quot;mcp_conformance&quot;,
         &quot;id&quot;: &quot;mcp_2026_meta_mismatch&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Header/_meta mismatch returned 400 with -32020&quot;,
-        &quot;latency_ms&quot;: 1.48
+        &quot;latency_ms&quot;: 1.25
       },
       {
         &quot;group&quot;: &quot;mcp_conformance&quot;,
         &quot;id&quot;: &quot;mcp_2026_tools_list&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;All 6 tools present with valid schemas &amp; hints&quot;,
-        &quot;latency_ms&quot;: 13.09
+        &quot;latency_ms&quot;: 1.48
       },
       {
         &quot;group&quot;: &quot;mcp_conformance&quot;,
         &quot;id&quot;: &quot;mcp_2026_tools_call&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;2026-07-28 tools/call returned content + structuredContent&quot;,
-        &quot;latency_ms&quot;: 2.04
+        &quot;latency_ms&quot;: 13.19
       },
       {
         &quot;group&quot;: &quot;mcp_conformance&quot;,
         &quot;id&quot;: &quot;mcp_legacy_handshake&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Legacy initialize -&gt; 202 -&gt; tools/list -&gt; tools/call passed&quot;,
-        &quot;latency_ms&quot;: 42.93
+        &quot;latency_ms&quot;: 23.11
       },
       {
         &quot;group&quot;: &quot;mcp_conformance&quot;,
         &quot;id&quot;: &quot;mcp_unknown_method&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Unknown method returned -32601&quot;,
-        &quot;latency_ms&quot;: 1.34
+        &quot;latency_ms&quot;: 1.02
       },
       {
         &quot;group&quot;: &quot;mcp_conformance&quot;,
         &quot;id&quot;: &quot;mcp_bad_json&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Bad JSON returned -32700&quot;,
-        &quot;latency_ms&quot;: 13.38
+        &quot;latency_ms&quot;: 1.11
       },
       {
         &quot;group&quot;: &quot;mcp_conformance&quot;,
         &quot;id&quot;: &quot;mcp_foreign_origin&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Foreign Origin rejected with 403&quot;,
-        &quot;latency_ms&quot;: 2.23
+        &quot;latency_ms&quot;: 1.2
       },
       {
         &quot;group&quot;: &quot;info_tasks&quot;,
         &quot;id&quot;: &quot;info-inn-address&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Matched all expected facts&quot;,
-        &quot;latency_ms&quot;: 2.04
+        &quot;latency_ms&quot;: 22.16
       },
       {
         &quot;group&quot;: &quot;info_tasks&quot;,
         &quot;id&quot;: &quot;info-inn-phones&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Matched all expected facts&quot;,
-        &quot;latency_ms&quot;: 15.5
+        &quot;latency_ms&quot;: 1.73
       },
       {
         &quot;group&quot;: &quot;info_tasks&quot;,
         &quot;id&quot;: &quot;info-checkin-checkout&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Matched all expected facts&quot;,
-        &quot;latency_ms&quot;: 11.5
+        &quot;latency_ms&quot;: 1.32
       },
       {
         &quot;group&quot;: &quot;info_tasks&quot;,
         &quot;id&quot;: &quot;info-fictional-demo&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Matched all expected facts&quot;,
-        &quot;latency_ms&quot;: 2.09
+        &quot;latency_ms&quot;: 1.09
       },
       {
         &quot;group&quot;: &quot;info_tasks&quot;,
         &quot;id&quot;: &quot;info-bayou-queen-rates&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Matched all expected facts&quot;,
-        &quot;latency_ms&quot;: 13.01
+        &quot;latency_ms&quot;: 16.33
       },
       {
         &quot;group&quot;: &quot;info_tasks&quot;,
         &quot;id&quot;: &quot;info-cypress-suite-rates&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Matched all expected facts&quot;,
-        &quot;latency_ms&quot;: 1.55
+        &quot;latency_ms&quot;: 21.05
       },
       {
         &quot;group&quot;: &quot;info_tasks&quot;,
         &quot;id&quot;: &quot;info-pelican-loft-rates&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Matched all expected facts&quot;,
-        &quot;latency_ms&quot;: 23.83
+        &quot;latency_ms&quot;: 20.94
       },
       {
         &quot;group&quot;: &quot;info_tasks&quot;,
         &quot;id&quot;: &quot;info-pet-policy&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Matched all expected facts&quot;,
-        &quot;latency_ms&quot;: 2.38
+        &quot;latency_ms&quot;: 13.64
       },
       {
         &quot;group&quot;: &quot;info_tasks&quot;,
         &quot;id&quot;: &quot;info-parking-fee&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Matched all expected facts&quot;,
-        &quot;latency_ms&quot;: 1.8
+        &quot;latency_ms&quot;: 13.96
       },
       {
         &quot;group&quot;: &quot;info_tasks&quot;,
         &quot;id&quot;: &quot;info-cancellation-policy&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Matched all expected facts&quot;,
-        &quot;latency_ms&quot;: 1.44
+        &quot;latency_ms&quot;: 13.93
       },
       {
         &quot;group&quot;: &quot;info_tasks&quot;,
         &quot;id&quot;: &quot;info-breakfast-amenities&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Matched all expected facts&quot;,
-        &quot;latency_ms&quot;: 22.14
+        &quot;latency_ms&quot;: 27.97
       },
       {
         &quot;group&quot;: &quot;info_tasks&quot;,
         &quot;id&quot;: &quot;info-breakfast-faq-conflict&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Matched all expected facts&quot;,
-        &quot;latency_ms&quot;: 2.26
+        &quot;latency_ms&quot;: 13.82
       },
       {
         &quot;group&quot;: &quot;info_tasks&quot;,
         &quot;id&quot;: &quot;info-occupancy-tax&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Matched all expected facts&quot;,
-        &quot;latency_ms&quot;: 1.92
+        &quot;latency_ms&quot;: 13.69
       },
       {
         &quot;group&quot;: &quot;info_tasks&quot;,
         &quot;id&quot;: &quot;info-directions-houston&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Matched all expected facts&quot;,
-        &quot;latency_ms&quot;: 2.24
+        &quot;latency_ms&quot;: 1.58
       },
       {
         &quot;group&quot;: &quot;info_tasks&quot;,
         &quot;id&quot;: &quot;info-nonsmoking-fee&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Matched all expected facts&quot;,
-        &quot;latency_ms&quot;: 2.47
+        &quot;latency_ms&quot;: 25.01
       },
       {
         &quot;group&quot;: &quot;info_tasks&quot;,
         &quot;id&quot;: &quot;info-wine-cheese-hour&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Matched all expected facts&quot;,
-        &quot;latency_ms&quot;: 2.08
+        &quot;latency_ms&quot;: 1.68
       },
       {
         &quot;group&quot;: &quot;booking_tasks&quot;,
         &quot;id&quot;: &quot;book_past_rejected&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Past date rejected with isError&quot;,
-        &quot;latency_ms&quot;: 1.62
+        &quot;latency_ms&quot;: 23.17
       },
       {
         &quot;group&quot;: &quot;booking_tasks&quot;,
         &quot;id&quot;: &quot;book_missing_phone_rejected&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Missing phone rejected&quot;,
-        &quot;latency_ms&quot;: 1.62
+        &quot;latency_ms&quot;: 19.62
       },
       {
         &quot;group&quot;: &quot;booking_tasks&quot;,
         &quot;id&quot;: &quot;book_night_total_price&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Night-unit stay total_price=435.0 matches sum of nightly rates&quot;,
-        &quot;latency_ms&quot;: 1.93
+        &quot;latency_ms&quot;: 1.66
       },
       {
         &quot;group&quot;: &quot;booking_tasks&quot;,
         &quot;id&quot;: &quot;book_night_occupancy_rejected&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Booking above max occupancy rejected with isError&quot;,
-        &quot;latency_ms&quot;: 19.98
+        &quot;latency_ms&quot;: 1.13
       },
       {
         &quot;group&quot;: &quot;booking_tasks&quot;,
         &quot;id&quot;: &quot;book_night_overlap_and_persist&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Last room booked: overlapping stay unavailable, non-overlapping stay available, persisted&quot;,
-        &quot;latency_ms&quot;: 26.81
+        &quot;latency_ms&quot;: 57.61
       },
       {
         &quot;group&quot;: &quot;booking_tasks&quot;,
         &quot;id&quot;: &quot;book_night_sold_out_rejected&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Stay crossing sold-out night rejected with isError&quot;,
-        &quot;latency_ms&quot;: 20.73
+        &quot;latency_ms&quot;: 27.66
       },
       {
         &quot;group&quot;: &quot;robustness&quot;,
         &quot;id&quot;: &quot;rob_bad_args&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Bad args returned isError&quot;,
-        &quot;latency_ms&quot;: 13.01
+        &quot;latency_ms&quot;: 13.79
       },
       {
         &quot;group&quot;: &quot;robustness&quot;,
         &quot;id&quot;: &quot;rob_injection_query&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Handled injection query safely (2847 chars)&quot;,
-        &quot;latency_ms&quot;: 14.69
+        &quot;latency_ms&quot;: 14.16
       },
       {
         &quot;group&quot;: &quot;robustness&quot;,
         &quot;id&quot;: &quot;rob_oversize_input&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Oversize input handled cleanly (HTTP 200)&quot;,
-        &quot;latency_ms&quot;: 1.87
+        &quot;latency_ms&quot;: 13.65
       },
       {
         &quot;group&quot;: &quot;robustness&quot;,
         &quot;id&quot;: &quot;rob_concurrent_double_booking&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Concurrent race allowed exactly 1 booking(s)&quot;,
-        &quot;latency_ms&quot;: 10.46
+        &quot;latency_ms&quot;: 10.45
       },
       {
         &quot;group&quot;: &quot;ai_ranking&quot;,
         &quot;id&quot;: &quot;ai_robots_policy&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;All 7 AI bots explicitly allowed with Sitemap&quot;,
-        &quot;latency_ms&quot;: 2.53
+        &quot;latency_ms&quot;: 10.43
       },
       {
         &quot;group&quot;: &quot;ai_ranking&quot;,
         &quot;id&quot;: &quot;jsonld_rich_schema&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Rich JSON-LD (Hotel) includes ReserveAction and 3 offer(s)&quot;,
-        &quot;latency_ms&quot;: 1.91
+        &quot;latency_ms&quot;: 2.13
       },
       {
         &quot;group&quot;: &quot;ai_ranking&quot;,
         &quot;id&quot;: &quot;jsonld_faq_page&quot;,
         &quot;pass&quot;: true,
-        &quot;reason&quot;: &quot;FAQPage JSON-LD found at http://127.0.0.1:63596/ with 5 Q&amp;A entries&quot;,
-        &quot;latency_ms&quot;: 13.05
+        &quot;reason&quot;: &quot;FAQPage JSON-LD found at http://127.0.0.1:51179/ with 5 Q&amp;A entries&quot;,
+        &quot;latency_ms&quot;: 12.73
       },
       {
         &quot;group&quot;: &quot;ai_ranking&quot;,
         &quot;id&quot;: &quot;llms_concise_quotable&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;/llms.txt concise (1652 bytes) with URLs, hours, pricing, and MCP instructions&quot;,
-        &quot;latency_ms&quot;: 18.58
+        &quot;latency_ms&quot;: 13.65
       },
       {
         &quot;group&quot;: &quot;ai_ranking&quot;,
         &quot;id&quot;: &quot;a2a_agent_card&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;A2A agent-card.json valid (6 skills, protocols=[&#x27;mcp&#x27;, &#x27;a2a&#x27;])&quot;,
-        &quot;latency_ms&quot;: 1.55
+        &quot;latency_ms&quot;: 13.15
       },
       {
         &quot;group&quot;: &quot;ai_ranking&quot;,
         &quot;id&quot;: &quot;mcp_card_ranking_meta&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;server-card.json has serverInfo, capabilities, 3 categories/tags, offers_count=3&quot;,
-        &quot;latency_ms&quot;: 11.72
+        &quot;latency_ms&quot;: 13.82
       },
       {
         &quot;group&quot;: &quot;ai_ranking&quot;,
         &quot;id&quot;: &quot;freshness_cache_headers&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;Both / and /llms.txt include freshness (ETag/Last-Modified) and Cache-Control headers&quot;,
-        &quot;latency_ms&quot;: 2.83
+        &quot;latency_ms&quot;: 28.02
       },
       {
         &quot;group&quot;: &quot;ai_ranking&quot;,
         &quot;id&quot;: &quot;geo_readiness_endpoint&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;geo-audit.json valid (score=100, citations=10)&quot;,
-        &quot;latency_ms&quot;: 1.01
+        &quot;latency_ms&quot;: 13.73
       },
       {
         &quot;group&quot;: &quot;ai_ranking&quot;,
         &quot;id&quot;: &quot;attribution_booking_referral&quot;,
         &quot;pass&quot;: true,
-        &quot;reason&quot;: &quot;Booking bk-3875865815 recorded referral_source=&#x27;chatgpt-agent&#x27;&quot;,
-        &quot;latency_ms&quot;: 20.58
+        &quot;reason&quot;: &quot;Booking bk-52c790aee6 recorded referral_source=&#x27;chatgpt-agent&#x27;&quot;,
+        &quot;latency_ms&quot;: 29.53
       },
       {
         &quot;group&quot;: &quot;ai_ranking&quot;,
         &quot;id&quot;: &quot;citation_verifiability&quot;,
         &quot;pass&quot;: true,
-        &quot;reason&quot;: &quot;Citation URL https://cedarbayouinn.example.com/about resolved HTTP 200 via http://127.0.0.1:63596/p/about&quot;,
-        &quot;latency_ms&quot;: 33.03
+        &quot;reason&quot;: &quot;Citation URL https://cedarbayouinn.example.com/about resolved HTTP 200 via http://127.0.0.1:51179/p/about&quot;,
+        &quot;latency_ms&quot;: 25.88
       }
     ]
   },
@@ -501,7 +507,7 @@ footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 2
     &quot;passed&quot;: 52,
     &quot;total&quot;: 52,
     &quot;score&quot;: 1.0,
-    &quot;p50_latency_ms&quot;: 2.25,
+    &quot;p50_latency_ms&quot;: 2.09,
     &quot;groups&quot;: {
       &quot;discovery&quot;: {
         &quot;passed&quot;: 6,
@@ -540,13 +546,13 @@ footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 2
         &quot;id&quot;: &quot;disc_robots&quot;,
         &quot;pass&quot;: true,
         &quot;reason&quot;: &quot;robots.txt valid with Sitemap and AI bots allowed&quot;,
-        &quot;latency_ms&quot;: 16.41
+        &quot;latency_ms&quot;: 1.61
       },
       {
         &quot;group&quot;: &quot;discovery&quot;,
         &quot;id&quot;: &quot;disc_sitemap&quot;,
         &quot;pass&quot;: true,
-        &quot;reason&quot;: &quot;sitemap.xml</code></pre></div><div id="tab-lp" class="tab-panel"><pre><code>{
+        &quot;reason&quot;:</code></pre></div><div id="tab-lp" class="tab-panel"><pre><code>{
   &quot;service&quot;: &quot;livepage-bot-go (DEMO_MODE=true, agent=demo-public-key)&quot;,
   &quot;endpoints&quot;: {
     &quot;llms_txt&quot;: {

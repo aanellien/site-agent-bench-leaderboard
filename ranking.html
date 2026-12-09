@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ranking — site-agent-bench v3</title>
+  <style>
+:root {
+  --bg: #0b1020;
+  --panel: #12192e;
+  --panel-2: #18223d;
+  --border: #27345a;
+  --text: #e6ecff;
+  --muted: #98a6c9;
+  --accent: #5eead4;
+  --accent-2: #60a5fa;
+  --pass: #34d399;
+  --fail: #f87171;
+  --warn: #fbbf24;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(18, 25, 46, 0.92);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+}
+.nav-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.2px; color: var(--accent); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; }
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+}
+nav a:hover, nav a.active { color: var(--text); background: var(--panel-2); border-color: var(--border); }
+main { max-width: 1200px; margin: 0 auto; padding: 28px 20px 64px; }
+h1 { margin: 0 0 8px; font-size: 1.8rem; }
+h2 { margin: 28px 0 12px; font-size: 1.25rem; color: var(--accent-2); }
+p.sub { color: var(--muted); margin: 0 0 22px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.card .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.card .val { font-size: 1.55rem; font-weight: 700; margin-top: 4px; color: var(--accent); }
+.table-wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; background: var(--panel-2); }
+tr:last-child td { border-bottom: none; }
+.badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+.badge.pass { background: rgba(52, 211, 153, 0.16); color: var(--pass); }
+.badge.fail { background: rgba(248, 113, 113, 0.16); color: var(--fail); }
+.badge.geo { background: rgba(94, 234, 212, 0.14); color: var(--accent); border: 1px solid rgba(94, 234, 212, 0.3); }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.tab-btn {
+  background: var(--panel);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.tab-btn.active { background: var(--panel-2); color: var(--text); border-color: var(--accent-2); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+pre {
+  background: #070b16;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  overflow-x: auto;
+  font-size: 0.83rem;
+  color: #cbd5f5;
+}
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+details { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; }
+details summary { cursor: pointer; font-weight: 600; color: var(--text); }
+.demo-card { background: linear-gradient(135deg, rgba(94, 234, 212, 0.08), rgba(96, 165, 250, 0.08)); border: 1px solid rgba(94, 234, 212, 0.35); border-radius: 12px; padding: 18px; margin-bottom: 22px; }
+.demo-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.demo-links a { display: inline-block; padding: 6px 12px; border-radius: 8px; background: var(--panel-2); border: 1px solid var(--border); color: var(--accent); text-decoration: none; font-size: 0.85rem; }
+.demo-links a:hover { border-color: var(--accent); }
+footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 20px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+  <header><div class="nav-wrap"><a class="brand" href="index.html">site-agent-bench v3</a><nav><a href="index.html" class="">Overall Leaderboard</a><a href="site-cedar-bayou-inn.html" class="">cedar-bayou-inn</a><a href="site-premier-lice-spa.html" class="">premier-lice-spa</a><a href="integration.html" class="">Integration</a><a href="ranking.html" class="active">Ranking</a><a href="harnesses.html" class="">Harnesses &amp; GEO</a><a href="orchestration.html" class="">Orchestration</a></nav></div></header>
+  <main><h1>Fake Web #10 &rarr; #1 Ranking Progression</h1><p class="sub">10-site controlled GEO ranking study with frozen HTML and anti-gaming verification.</p><div class="table-wrap"><table><thead><tr><th>Variant</th><th>Model</th><th>Site #10 Mean Rank</th><th>Top-3 Rate</th><th>#1 Win Rate</th><th>HTML-Frozen</th><th>Anti-Gaming</th></tr></thead><tbody><tr><td><strong>v0_baseline</strong></td><td><code>gpt</code></td><td>—</td><td>—</td><td>—</td><td><span class="badge pass">verified</span></td><td>—</td></tr><tr><td><strong>v0_baseline</strong></td><td><code>gemini</code></td><td>—</td><td>—</td><td>—</td><td><span class="badge pass">verified</span></td><td>—</td></tr><tr><td><strong>v0_baseline</strong></td><td><code>deepseek</code></td><td>—</td><td>—</td><td>—</td><td><span class="badge pass">verified</span></td><td>—</td></tr><tr><td><strong>v0_baseline</strong></td><td><code>claude</code></td><td>—</td><td>—</td><td>—</td><td><span class="badge pass">verified</span></td><td>—</td></tr><tr><td><strong>v0_baseline</strong></td><td><code>grok</code></td><td>—</td><td>—</td><td>—</td><td><span class="badge pass">verified</span></td><td>—</td></tr><tr><td><strong>v1_llms_headers</strong></td><td><code>gpt</code></td><td>—</td><td>—</td><td>—</td><td><span class="badge pass">verified</span></td><td>—</td></tr><tr><td><strong>v1_llms_headers</strong></td><td><code>gemini</code></td><td>—</td><td>—</td><td>—</td><td><span class="badge pass">verified</span></td><td>—</td></tr><tr><td><strong>v1_llms_headers</strong></td><td><code>deepseek</code></td><td>—</td><td>—</td><td>—</td><td><span class="badge pass">verified</span></td><td>—</td></tr><tr><td><strong>v1_llms_headers</strong></td><td><code>claude</code></td><td>—</td><td>—</td><td>—</td><td><span class="badge pass">verified</span></td><td>—</td></tr><tr><td><strong>v1_llms_headers</strong></td><td><code>grok</code></td><td>—</td><td>—</td><td>—</td><td><span class="badge pass">verified</span></td><td>—</td></tr><tr><td><strong>v2_structured_geo</strong></td><td><code>gpt</code></td><td>—</td><td>—</td><td>—</td><td><span class="badge pass">verified</span></td><td>—</td></tr><tr><td><strong>v2_structured_geo</strong></td><td><code>gemini</code></td><td>—</td><td>—</td><td>—</td><td><span class="badge pass">verified</span></td><td>—</td></tr><tr><td><strong>v2_structured_geo</strong></td><td><code>deepseek</code></td><td>—</td><td>—</td><td>—</td><td><span class="badge pass">verified</span></td><td>—</td></tr><tr><td><strong>v2_structured_geo</strong></td><td><code>claude</code></td><td>—</td><td>—</td><td>—</td><td><span class="badge pass">verified</span></td><td>—</td></tr><tr><td><strong>v2_structured_geo</strong></td><td><code>grok</code></td><td>—</td><td>—</td><td>—</td><td><span class="badge pass">verified</span></td><td>—</td></tr><tr><td><strong>v3_mcp_bookable</strong></td><td><code>gpt</code></td><td>—</td><td>—</td><td>—</td><td><span class="badge pass">verified</span></td><td>—</td></tr><tr><td><strong>v3_mcp_bookable</strong></td><td><code>gemini</code></td><td>—</td><td>—</td><td>—</td><td><span class="badge pass">verified</span></td><td>—</td></tr><tr><td><strong>v3_mcp_bookable</strong></td><td><code>deepseek</code></td><td>—</td><td>—</td><td>—</td><td><span class="badge pass">verified</span></td><td>—</td></tr><tr><td><strong>v3_mcp_bookable</strong></td><td><code>claude</code></td><td>—</td><td>—</td><td>—</td><td><span class="badge pass">verified</span></td><td>—</td></tr><tr><td><strong>v3_mcp_bookable</strong></td><td><code>grok</code></td><td>—</td><td>—</td><td>—</td><td><span class="badge pass">verified</span></td><td>—</td></tr></tbody></table></div></main>
+  <footer>Generated by site-agent-bench v3 (Python stdlib, zero external JS)</footer>
+  <script>
+document.querySelectorAll('[data-tab-group]').forEach(function(group) {
+  var btns = group.querySelectorAll('.tab-btn');
+  var panels = group.querySelectorAll('.tab-panel');
+  btns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var target = btn.getAttribute('data-target');
+      btns.forEach(function(b) { b.classList.toggle('active', b === btn); });
+      panels.forEach(function(p) { p.classList.toggle('active', p.id === target); });
+    });
+  });
+});
+</script>
+</body>
+</html>

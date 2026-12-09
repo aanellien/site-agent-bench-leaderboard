@@ -95,55 +95,56 @@ pre {
   color: #cbd5f5;
 }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+details { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; }
+details summary { cursor: pointer; font-weight: 600; color: var(--text); }
+.demo-card { background: linear-gradient(135deg, rgba(94, 234, 212, 0.08), rgba(96, 165, 250, 0.08)); border: 1px solid rgba(94, 234, 212, 0.35); border-radius: 12px; padding: 18px; margin-bottom: 22px; }
+.demo-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.demo-links a { display: inline-block; padding: 6px 12px; border-radius: 8px; background: var(--panel-2); border: 1px solid var(--border); color: var(--accent); text-decoration: none; font-size: 0.85rem; }
+.demo-links a:hover { border-color: var(--accent); }
 footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 20px; border-top: 1px solid var(--border); }
 </style>
 </head>
 <body>
-  <header><div class="nav-wrap"><a class="brand" href="index.html">site-agent-bench v3</a><nav><a href="index.html" class="">Overall Leaderboard</a><a href="site-cedar-bayou-inn.html" class="">cedar-bayou-inn</a><a href="site-premier-lice-spa.html" class="">premier-lice-spa</a><a href="harnesses.html" class="">Harnesses &amp; GEO</a><a href="orchestration.html" class="active">Orchestration</a></nav></div></header>
-  <main><h1>Multi-Agent Orchestration</h1><p class="sub">Agydra Flash orchestration log across research, implementation, and verification phases.</p><div class="table-wrap"><table><thead><tr><th>Agent</th><th>Phase / Task</th><th>Status</th><th>Summary</th></tr></thead><tbody><tr><td>agydra-flash (advice)</td><td>Research: site-agent-bench &amp; site-bot-bench</td><td><span class="badge pass">ok</span></td><td>Surveyed both benchmark repos, worktrees h1..h4, leaderboard standings (gateway_v2 42/42 &amp; 40/40; adaptive_reasoned_v2 96.5% at $0.70/1k), and identified GEO/AI-ranking and HTML dashboard gaps.</td></tr><tr><td>agydra-flash (advice)</td><td>Research: livepage repos (Go + Django + Next.js)</td><td><span class="badge pass">ok</span></td><td>Audited livepage-bot-go, livepageaibackend, livepageaifrontend, livepagebackend, and livepagefrontend; found crawler &lt;script&gt; stripping drops JSON-LD and no /llms.txt, MCP, or GEO ranking endpoints existed.</td></tr><tr><td>orchestrator</td><td>Architecture &amp; Worktree Dispatch</td><td><span class="badge pass">ok</span></td><td>Designed coordinated upgrades for site-agent-bench (Harness v3 with 10 deterministic ai_ranking GEO/attribution checks + gateway_v3 + static HTML dashboard) and livepage-bot-go (JSON-LD crawler extraction + /llms.txt, /llms-full.txt, /server-card.json, /agent-card.json, /geo-audit, and Streamable HTTP /mcp), and created isolated Git worktrees.</td></tr><tr><td>agydra-flash (implement)</td><td>Implement: site-agent-bench Harness v3 + gateway_v3 + HTML dashboard</td><td><span class="badge pass">ok</span></td><td>Added 10 ai_ranking checks, gateway_v3 (Schema.org OfferCatalog + FAQPage, concise /llms.txt, A2A agent-card, upgraded MCP server-card, ETag/Cache-Control, /geo-audit.json, referral_source attribution), and bench.py board --all --html; verified gateway_v3 52/52 on premier-lice-spa and 50/50 on cedar-bayou-inn.</td></tr><tr><td>agydra-flash (implement)</td><td>Implement: livepage-bot-go JSON-LD + MCP Gateway + GEO Ranking</td><td><span class="badge pass">ok</span></td><td>Added JSON-LD extraction in internal/crawler/crawler.go and public agentic discovery + GEO/adtech endpoints in internal/api/agent_geo.go (/llms.txt, /llms-full.txt, /server-card.json, /agent-card.json, /geo-audit, /mcp with referral attribution); all Go packages passed go test.</td></tr><tr><td>orchestrator</td><td>Independent Verification, Live Capture &amp; GitHub Publishing</td><td><span class="badge pass">ok</span></td><td>Independently ran site-agent-bench checks (gateway_v3 102/102, 20/20 AI Ranking), WSL Go 1.22.2 go test -count=1 ./... and go vet ./..., captured live DEMO_MODE HTTP/MCP responses from livepage-bot-go, merged worktrees, pushed to GitHub, and published live HTML dashboard.</td></tr></tbody></table></div><h2>Raw Orchestration Log</h2><pre><code>{
-  &quot;run_date&quot;: &quot;2026-12-09&quot;,
-  &quot;orchestrator&quot;: &quot;Antigravity (planning, architecture, review, verification, release)&quot;,
+  <header><div class="nav-wrap"><a class="brand" href="index.html">site-agent-bench v3</a><nav><a href="index.html" class="">Overall Leaderboard</a><a href="site-cedar-bayou-inn.html" class="">cedar-bayou-inn</a><a href="site-premier-lice-spa.html" class="">premier-lice-spa</a><a href="integration.html" class="">Integration</a><a href="ranking.html" class="">Ranking</a><a href="harnesses.html" class="">Harnesses &amp; GEO</a><a href="orchestration.html" class="active">Orchestration</a></nav></div></header>
+  <main><h1>Multi-Agent Orchestration</h1><p class="sub">Agydra Flash orchestration log across research, implementation, and verification phases.</p><div class="table-wrap"><table><thead><tr><th>Agent</th><th>Phase / Task</th><th>Status</th><th>Summary</th></tr></thead><tbody><tr><td>agydra-flash (advice)</td><td>Research: site-agent-bench, site-bot-bench, and livepage repos</td><td><span class="badge pass">ok</span></td><td>Surveyed benchmark repos and 5 livepage repos; identified GEO/AI-ranking, JSON-LD crawling, MCP gateway, and public HTML dashboard gaps.</td></tr><tr><td>agydra-flash (implement)</td><td>Phase 1: site-agent-bench Harness v3 + gateway_v3 + livepage-bot-go MCP/GEO</td><td><span class="badge pass">ok</span></td><td>Delivered 10 ai_ranking checks, gateway_v3 (102/102, 20/20 AI Ranking), static HTML dashboard, and livepage-bot-go JSON-LD + MCP + /geo-audit endpoints (all Go tests passing).</td></tr><tr><td>agydra-flash (implement)</td><td>Phase 2A: Harness 1 — Multi-Model Bot Integration (GPT/Claude/Gemini/Grok/DeepSeek) + Cloud Run Dockerfile</td><td><span class="badge pass">ok</span></td><td>Implemented OpenRouter MCP tool-calling client and live-matrix subcommand in bench.py, added integration.html, ranking.html, and --demo-url support, and packaged gateway_v3 in deploy/Dockerfile.</td></tr><tr><td>agydra-flash (implement)</td><td>Phase 2B: Harness 2 — 10-Site Fake Web #10-&gt;#1 Frozen-HTML Ranking Benchmark</td><td><span class="badge pass">ok</span></td><td>Created 10 fictional Bayou City restaurants with SHA-256 frozen sparse HTML on Site #10, anti-gaming validator, 4 controlled bot variants (v0_baseline..v3_mcp_bookable), and rank_bench.py.</td></tr><tr><td>orchestrator</td><td>Live 5-Model Runs, Cloud Run Deployment &amp; Public GitHub Pages Publishing</td><td><span class="badge pass">ok</span></td><td>Ran Harness 1 live-matrix (Claude 5/5, Grok 5/5, DeepSeek 5/5, GPT 4/5, Gemini 4/5; 23/25 overall, 100% Discovery OK), ran Harness 2 across all 5 models x 4 variants (Site #10 moved from mean_rank=11.0 in v0_baseline to 1.0 in v3_mcp_bookable across all 5 models with frozen HTML), deployed live demo to https://site-agent-demo-2tt7n3xtpa-uc.a.run.app, and published public HTML leaderboard.</td></tr></tbody></table></div><h2>Raw Orchestration Log</h2><pre><code>{
+  &quot;run_date&quot;: &quot;2026-12-10&quot;,
+  &quot;orchestrator&quot;: &quot;Antigravity (planning, architecture, verification, live runs, Cloud Run hosting, release)&quot;,
   &quot;assistant&quot;: &quot;Agydra Flash (gemini-4-hydrogen-medium via multi-agent-cli)&quot;,
+  &quot;live_demo_url&quot;: &quot;https://site-agent-demo-2tt7n3xtpa-uc.a.run.app&quot;,
   &quot;steps&quot;: [
     {
       &quot;agent&quot;: &quot;agydra-flash (advice)&quot;,
-      &quot;phase&quot;: &quot;Research: site-agent-bench &amp; site-bot-bench&quot;,
+      &quot;phase&quot;: &quot;Research: site-agent-bench, site-bot-bench, and livepage repos&quot;,
       &quot;status&quot;: &quot;ok&quot;,
-      &quot;duration_seconds&quot;: 158.91,
-      &quot;summary&quot;: &quot;Surveyed both benchmark repos, worktrees h1..h4, leaderboard standings (gateway_v2 42/42 &amp; 40/40; adaptive_reasoned_v2 96.5% at $0.70/1k), and identified GEO/AI-ranking and HTML dashboard gaps.&quot;
-    },
-    {
-      &quot;agent&quot;: &quot;agydra-flash (advice)&quot;,
-      &quot;phase&quot;: &quot;Research: livepage repos (Go + Django + Next.js)&quot;,
-      &quot;status&quot;: &quot;ok&quot;,
-      &quot;duration_seconds&quot;: 224.3,
-      &quot;summary&quot;: &quot;Audited livepage-bot-go, livepageaibackend, livepageaifrontend, livepagebackend, and livepagefrontend; found crawler &lt;script&gt; stripping drops JSON-LD and no /llms.txt, MCP, or GEO ranking endpoints existed.&quot;
-    },
-    {
-      &quot;agent&quot;: &quot;orchestrator&quot;,
-      &quot;phase&quot;: &quot;Architecture &amp; Worktree Dispatch&quot;,
-      &quot;status&quot;: &quot;ok&quot;,
-      &quot;summary&quot;: &quot;Designed coordinated upgrades for site-agent-bench (Harness v3 with 10 deterministic ai_ranking GEO/attribution checks + gateway_v3 + static HTML dashboard) and livepage-bot-go (JSON-LD crawler extraction + /llms.txt, /llms-full.txt, /server-card.json, /agent-card.json, /geo-audit, and Streamable HTTP /mcp), and created isolated Git worktrees.&quot;
+      &quot;duration_seconds&quot;: 383.21,
+      &quot;summary&quot;: &quot;Surveyed benchmark repos and 5 livepage repos; identified GEO/AI-ranking, JSON-LD crawling, MCP gateway, and public HTML dashboard gaps.&quot;
     },
     {
       &quot;agent&quot;: &quot;agydra-flash (implement)&quot;,
-      &quot;phase&quot;: &quot;Implement: site-agent-bench Harness v3 + gateway_v3 + HTML dashboard&quot;,
+      &quot;phase&quot;: &quot;Phase 1: site-agent-bench Harness v3 + gateway_v3 + livepage-bot-go MCP/GEO&quot;,
       &quot;status&quot;: &quot;ok&quot;,
-      &quot;duration_seconds&quot;: 232.33,
-      &quot;summary&quot;: &quot;Added 10 ai_ranking checks, gateway_v3 (Schema.org OfferCatalog + FAQPage, concise /llms.txt, A2A agent-card, upgraded MCP server-card, ETag/Cache-Control, /geo-audit.json, referral_source attribution), and bench.py board --all --html; verified gateway_v3 52/52 on premier-lice-spa and 50/50 on cedar-bayou-inn.&quot;
+      &quot;duration_seconds&quot;: 462.11,
+      &quot;summary&quot;: &quot;Delivered 10 ai_ranking checks, gateway_v3 (102/102, 20/20 AI Ranking), static HTML dashboard, and livepage-bot-go JSON-LD + MCP + /geo-audit endpoints (all Go tests passing).&quot;
     },
     {
       &quot;agent&quot;: &quot;agydra-flash (implement)&quot;,
-      &quot;phase&quot;: &quot;Implement: livepage-bot-go JSON-LD + MCP Gateway + GEO Ranking&quot;,
+      &quot;phase&quot;: &quot;Phase 2A: Harness 1 — Multi-Model Bot Integration (GPT/Claude/Gemini/Grok/DeepSeek) + Cloud Run Dockerfile&quot;,
       &quot;status&quot;: &quot;ok&quot;,
-      &quot;duration_seconds&quot;: 229.78,
-      &quot;summary&quot;: &quot;Added JSON-LD extraction in internal/crawler/crawler.go and public agentic discovery + GEO/adtech endpoints in internal/api/agent_geo.go (/llms.txt, /llms-full.txt, /server-card.json, /agent-card.json, /geo-audit, /mcp with referral attribution); all Go packages passed go test.&quot;
+      &quot;duration_seconds&quot;: 218.25,
+      &quot;summary&quot;: &quot;Implemented OpenRouter MCP tool-calling client and live-matrix subcommand in bench.py, added integration.html, ranking.html, and --demo-url support, and packaged gateway_v3 in deploy/Dockerfile.&quot;
+    },
+    {
+      &quot;agent&quot;: &quot;agydra-flash (implement)&quot;,
+      &quot;phase&quot;: &quot;Phase 2B: Harness 2 — 10-Site Fake Web #10-&gt;#1 Frozen-HTML Ranking Benchmark&quot;,
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;duration_seconds&quot;: 216.5,
+      &quot;summary&quot;: &quot;Created 10 fictional Bayou City restaurants with SHA-256 frozen sparse HTML on Site #10, anti-gaming validator, 4 controlled bot variants (v0_baseline..v3_mcp_bookable), and rank_bench.py.&quot;
     },
     {
       &quot;agent&quot;: &quot;orchestrator&quot;,
-      &quot;phase&quot;: &quot;Independent Verification, Live Capture &amp; GitHub Publishing&quot;,
+      &quot;phase&quot;: &quot;Live 5-Model Runs, Cloud Run Deployment &amp; Public GitHub Pages Publishing&quot;,
       &quot;status&quot;: &quot;ok&quot;,
-      &quot;summary&quot;: &quot;Independently ran site-agent-bench checks (gateway_v3 102/102, 20/20 AI Ranking), WSL Go 1.22.2 go test -count=1 ./... and go vet ./..., captured live DEMO_MODE HTTP/MCP responses from livepage-bot-go, merged worktrees, pushed to GitHub, and published live HTML dashboard.&quot;
+      &quot;summary&quot;: &quot;Ran Harness 1 live-matrix (Claude 5/5, Grok 5/5, DeepSeek 5/5, GPT 4/5, Gemini 4/5; 23/25 overall, 100% Discovery OK), ran Harness 2 across all 5 models x 4 variants (Site #10 moved from mean_rank=11.0 in v0_baseline to 1.0 in v3_mcp_bookable across all 5 models with frozen HTML), deployed live demo to https://site-agent-demo-2tt7n3xtpa-uc.a.run.app, and published public HTML leaderboard.&quot;
     }
   ]
 }
