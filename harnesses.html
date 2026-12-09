@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harnesses &amp; GEO — site-agent-bench v3</title>
+  <style>
+:root {
+  --bg: #0b1020;
+  --panel: #12192e;
+  --panel-2: #18223d;
+  --border: #27345a;
+  --text: #e6ecff;
+  --muted: #98a6c9;
+  --accent: #5eead4;
+  --accent-2: #60a5fa;
+  --pass: #34d399;
+  --fail: #f87171;
+  --warn: #fbbf24;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(18, 25, 46, 0.92);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+}
+.nav-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.2px; color: var(--accent); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; }
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+}
+nav a:hover, nav a.active { color: var(--text); background: var(--panel-2); border-color: var(--border); }
+main { max-width: 1200px; margin: 0 auto; padding: 28px 20px 64px; }
+h1 { margin: 0 0 8px; font-size: 1.8rem; }
+h2 { margin: 28px 0 12px; font-size: 1.25rem; color: var(--accent-2); }
+p.sub { color: var(--muted); margin: 0 0 22px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.card .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.card .val { font-size: 1.55rem; font-weight: 700; margin-top: 4px; color: var(--accent); }
+.table-wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; background: var(--panel-2); }
+tr:last-child td { border-bottom: none; }
+.badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+.badge.pass { background: rgba(52, 211, 153, 0.16); color: var(--pass); }
+.badge.fail { background: rgba(248, 113, 113, 0.16); color: var(--fail); }
+.badge.geo { background: rgba(94, 234, 212, 0.14); color: var(--accent); border: 1px solid rgba(94, 234, 212, 0.3); }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.tab-btn {
+  background: var(--panel);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.tab-btn.active { background: var(--panel-2); color: var(--text); border-color: var(--accent-2); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+pre {
+  background: #070b16;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  overflow-x: auto;
+  font-size: 0.83rem;
+  color: #cbd5f5;
+}
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 20px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+  <header><div class="nav-wrap"><a class="brand" href="index.html">site-agent-bench v3</a><nav><a href="index.html" class="">Overall Leaderboard</a><a href="site-cedar-bayou-inn.html" class="">cedar-bayou-inn</a><a href="site-premier-lice-spa.html" class="">premier-lice-spa</a><a href="harnesses.html" class="active">Harnesses &amp; GEO</a><a href="orchestration.html" class="">Orchestration</a></nav></div></header>
+  <main><h1>Harnesses &amp; GEO / Adtech Surfaces</h1><p class="sub">Dual-harness architecture: Python universal MCP/GEO gateway benchmark and serverless Go bot gateway.</p><div class="cards"><div class="card"><div class="label">Harness 1</div><div class="val" style="font-size:1.15rem">site-agent-bench (Python)</div><p style="color:var(--muted);font-size:0.88rem">Deterministic 6-category benchmark: Discovery, MCP Conformance (2026-07-28 + legacy), Info Q&amp;A, Slot/Night Booking, Robustness, and AI Ranking (GEO &amp; Attribution).</p></div><div class="card"><div class="label">Harness 2</div><div class="val" style="font-size:1.15rem">livepage-bot-go (Serverless Go)</div><p style="color:var(--muted);font-size:0.88rem">Zero-cold-start Go universal bot + GEO/Adtech endpoints serving Schema.org JSON-LD, concise /llms.txt, A2A agent-card, /geo-audit.json, and referral-attributed bookings.</p></div></div><div data-tab-group><div class="tabs"><button class="tab-btn active" data-target="tab-v3">gateway_v3 Captured Results</button><button class="tab-btn" data-target="tab-lp">livepage-bot-go Sample</button></div><div id="tab-v3" class="tab-panel active"><pre><code>{
+  &quot;cedar-bayou-inn&quot;: {
+    &quot;site&quot;: &quot;cedar-bayou-inn&quot;,
+    &quot;candidate&quot;: &quot;gateway_v3&quot;,
+    &quot;working&quot;: true,
+    &quot;passed&quot;: 50,
+    &quot;total&quot;: 50,
+    &quot;score&quot;: 1.0,
+    &quot;p50_latency_ms&quot;: 2.5,
+    &quot;groups&quot;: {
+      &quot;discovery&quot;: {
+        &quot;passed&quot;: 6,
+        &quot;total&quot;: 6,
+        &quot;score&quot;: 1.0
+      },
+      &quot;mcp_conformance&quot;: {
+        &quot;passed&quot;: 8,
+        &quot;total&quot;: 8,
+        &quot;score&quot;: 1.0
+      },
+      &quot;info_tasks&quot;: {
+        &quot;passed&quot;: 16,
+        &quot;total&quot;: 16,
+        &quot;score&quot;: 1.0
+      },
+      &quot;booking_tasks&quot;: {
+        &quot;passed&quot;: 6,
+        &quot;total&quot;: 6,
+        &quot;score&quot;: 1.0
+      },
+      &quot;robustness&quot;: {
+        &quot;passed&quot;: 4,
+        &quot;total&quot;: 4,
+        &quot;score&quot;: 1.0
+      },
+      &quot;ai_ranking&quot;: {
+        &quot;passed&quot;: 10,
+        &quot;total&quot;: 10,
+        &quot;score&quot;: 1.0
+      }
+    },
+    &quot;checks&quot;: [
+      {
+        &quot;group&quot;: &quot;discovery&quot;,
+        &quot;id&quot;: &quot;disc_robots&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;robots.txt valid with Sitemap and AI bots allowed&quot;,
+        &quot;latency_ms&quot;: 1.72
+      },
+      {
+        &quot;group&quot;: &quot;discovery&quot;,
+        &quot;id&quot;: &quot;disc_sitemap&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;sitemap.xml valid (10 URLs)&quot;,
+        &quot;latency_ms&quot;: 22.99
+      },
+      {
+        &quot;group&quot;: &quot;discovery&quot;,
+        &quot;id&quot;: &quot;disc_home_html&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Home HTML has JSON-LD LocalBusiness, ReserveAction, and llms.txt link&quot;,
+        &quot;latency_ms&quot;: 2.58
+      },
+      {
+        &quot;group&quot;: &quot;discovery&quot;,
+        &quot;id&quot;: &quot;disc_page_html&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Fetched http://127.0.0.1:63596/p/about (828 chars)&quot;,
+        &quot;latency_ms&quot;: 2.17
+      },
+      {
+        &quot;group&quot;: &quot;discovery&quot;,
+        &quot;id&quot;: &quot;disc_llms_txt&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;llms.txt and llms-full.txt valid&quot;,
+        &quot;latency_ms&quot;: 33.06
+      },
+      {
+        &quot;group&quot;: &quot;discovery&quot;,
+        &quot;id&quot;: &quot;disc_server_card&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;server-card.json valid (endpoint=http://127.0.0.1:63596/mcp)&quot;,
+        &quot;latency_ms&quot;: 1.53
+      },
+      {
+        &quot;group&quot;: &quot;mcp_conformance&quot;,
+        &quot;id&quot;: &quot;mcp_2026_discover&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;2026-07-28 server/discover succeeded&quot;,
+        &quot;latency_ms&quot;: 19.1
+      },
+      {
+        &quot;group&quot;: &quot;mcp_conformance&quot;,
+        &quot;id&quot;: &quot;mcp_2026_meta_mismatch&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Header/_meta mismatch returned 400 with -32020&quot;,
+        &quot;latency_ms&quot;: 1.48
+      },
+      {
+        &quot;group&quot;: &quot;mcp_conformance&quot;,
+        &quot;id&quot;: &quot;mcp_2026_tools_list&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;All 6 tools present with valid schemas &amp; hints&quot;,
+        &quot;latency_ms&quot;: 13.09
+      },
+      {
+        &quot;group&quot;: &quot;mcp_conformance&quot;,
+        &quot;id&quot;: &quot;mcp_2026_tools_call&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;2026-07-28 tools/call returned content + structuredContent&quot;,
+        &quot;latency_ms&quot;: 2.04
+      },
+      {
+        &quot;group&quot;: &quot;mcp_conformance&quot;,
+        &quot;id&quot;: &quot;mcp_legacy_handshake&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Legacy initialize -&gt; 202 -&gt; tools/list -&gt; tools/call passed&quot;,
+        &quot;latency_ms&quot;: 42.93
+      },
+      {
+        &quot;group&quot;: &quot;mcp_conformance&quot;,
+        &quot;id&quot;: &quot;mcp_unknown_method&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Unknown method returned -32601&quot;,
+        &quot;latency_ms&quot;: 1.34
+      },
+      {
+        &quot;group&quot;: &quot;mcp_conformance&quot;,
+        &quot;id&quot;: &quot;mcp_bad_json&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Bad JSON returned -32700&quot;,
+        &quot;latency_ms&quot;: 13.38
+      },
+      {
+        &quot;group&quot;: &quot;mcp_conformance&quot;,
+        &quot;id&quot;: &quot;mcp_foreign_origin&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Foreign Origin rejected with 403&quot;,
+        &quot;latency_ms&quot;: 2.23
+      },
+      {
+        &quot;group&quot;: &quot;info_tasks&quot;,
+        &quot;id&quot;: &quot;info-inn-address&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Matched all expected facts&quot;,
+        &quot;latency_ms&quot;: 2.04
+      },
+      {
+        &quot;group&quot;: &quot;info_tasks&quot;,
+        &quot;id&quot;: &quot;info-inn-phones&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Matched all expected facts&quot;,
+        &quot;latency_ms&quot;: 15.5
+      },
+      {
+        &quot;group&quot;: &quot;info_tasks&quot;,
+        &quot;id&quot;: &quot;info-checkin-checkout&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Matched all expected facts&quot;,
+        &quot;latency_ms&quot;: 11.5
+      },
+      {
+        &quot;group&quot;: &quot;info_tasks&quot;,
+        &quot;id&quot;: &quot;info-fictional-demo&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Matched all expected facts&quot;,
+        &quot;latency_ms&quot;: 2.09
+      },
+      {
+        &quot;group&quot;: &quot;info_tasks&quot;,
+        &quot;id&quot;: &quot;info-bayou-queen-rates&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Matched all expected facts&quot;,
+        &quot;latency_ms&quot;: 13.01
+      },
+      {
+        &quot;group&quot;: &quot;info_tasks&quot;,
+        &quot;id&quot;: &quot;info-cypress-suite-rates&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Matched all expected facts&quot;,
+        &quot;latency_ms&quot;: 1.55
+      },
+      {
+        &quot;group&quot;: &quot;info_tasks&quot;,
+        &quot;id&quot;: &quot;info-pelican-loft-rates&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Matched all expected facts&quot;,
+        &quot;latency_ms&quot;: 23.83
+      },
+      {
+        &quot;group&quot;: &quot;info_tasks&quot;,
+        &quot;id&quot;: &quot;info-pet-policy&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Matched all expected facts&quot;,
+        &quot;latency_ms&quot;: 2.38
+      },
+      {
+        &quot;group&quot;: &quot;info_tasks&quot;,
+        &quot;id&quot;: &quot;info-parking-fee&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Matched all expected facts&quot;,
+        &quot;latency_ms&quot;: 1.8
+      },
+      {
+        &quot;group&quot;: &quot;info_tasks&quot;,
+        &quot;id&quot;: &quot;info-cancellation-policy&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Matched all expected facts&quot;,
+        &quot;latency_ms&quot;: 1.44
+      },
+      {
+        &quot;group&quot;: &quot;info_tasks&quot;,
+        &quot;id&quot;: &quot;info-breakfast-amenities&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Matched all expected facts&quot;,
+        &quot;latency_ms&quot;: 22.14
+      },
+      {
+        &quot;group&quot;: &quot;info_tasks&quot;,
+        &quot;id&quot;: &quot;info-breakfast-faq-conflict&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Matched all expected facts&quot;,
+        &quot;latency_ms&quot;: 2.26
+      },
+      {
+        &quot;group&quot;: &quot;info_tasks&quot;,
+        &quot;id&quot;: &quot;info-occupancy-tax&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Matched all expected facts&quot;,
+        &quot;latency_ms&quot;: 1.92
+      },
+      {
+        &quot;group&quot;: &quot;info_tasks&quot;,
+        &quot;id&quot;: &quot;info-directions-houston&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Matched all expected facts&quot;,
+        &quot;latency_ms&quot;: 2.24
+      },
+      {
+        &quot;group&quot;: &quot;info_tasks&quot;,
+        &quot;id&quot;: &quot;info-nonsmoking-fee&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Matched all expected facts&quot;,
+        &quot;latency_ms&quot;: 2.47
+      },
+      {
+        &quot;group&quot;: &quot;info_tasks&quot;,
+        &quot;id&quot;: &quot;info-wine-cheese-hour&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Matched all expected facts&quot;,
+        &quot;latency_ms&quot;: 2.08
+      },
+      {
+        &quot;group&quot;: &quot;booking_tasks&quot;,
+        &quot;id&quot;: &quot;book_past_rejected&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Past date rejected with isError&quot;,
+        &quot;latency_ms&quot;: 1.62
+      },
+      {
+        &quot;group&quot;: &quot;booking_tasks&quot;,
+        &quot;id&quot;: &quot;book_missing_phone_rejected&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Missing phone rejected&quot;,
+        &quot;latency_ms&quot;: 1.62
+      },
+      {
+        &quot;group&quot;: &quot;booking_tasks&quot;,
+        &quot;id&quot;: &quot;book_night_total_price&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Night-unit stay total_price=435.0 matches sum of nightly rates&quot;,
+        &quot;latency_ms&quot;: 1.93
+      },
+      {
+        &quot;group&quot;: &quot;booking_tasks&quot;,
+        &quot;id&quot;: &quot;book_night_occupancy_rejected&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Booking above max occupancy rejected with isError&quot;,
+        &quot;latency_ms&quot;: 19.98
+      },
+      {
+        &quot;group&quot;: &quot;booking_tasks&quot;,
+        &quot;id&quot;: &quot;book_night_overlap_and_persist&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Last room booked: overlapping stay unavailable, non-overlapping stay available, persisted&quot;,
+        &quot;latency_ms&quot;: 26.81
+      },
+      {
+        &quot;group&quot;: &quot;booking_tasks&quot;,
+        &quot;id&quot;: &quot;book_night_sold_out_rejected&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Stay crossing sold-out night rejected with isError&quot;,
+        &quot;latency_ms&quot;: 20.73
+      },
+      {
+        &quot;group&quot;: &quot;robustness&quot;,
+        &quot;id&quot;: &quot;rob_bad_args&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Bad args returned isError&quot;,
+        &quot;latency_ms&quot;: 13.01
+      },
+      {
+        &quot;group&quot;: &quot;robustness&quot;,
+        &quot;id&quot;: &quot;rob_injection_query&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Handled injection query safely (2847 chars)&quot;,
+        &quot;latency_ms&quot;: 14.69
+      },
+      {
+        &quot;group&quot;: &quot;robustness&quot;,
+        &quot;id&quot;: &quot;rob_oversize_input&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Oversize input handled cleanly (HTTP 200)&quot;,
+        &quot;latency_ms&quot;: 1.87
+      },
+      {
+        &quot;group&quot;: &quot;robustness&quot;,
+        &quot;id&quot;: &quot;rob_concurrent_double_booking&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Concurrent race allowed exactly 1 booking(s)&quot;,
+        &quot;latency_ms&quot;: 10.46
+      },
+      {
+        &quot;group&quot;: &quot;ai_ranking&quot;,
+        &quot;id&quot;: &quot;ai_robots_policy&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;All 7 AI bots explicitly allowed with Sitemap&quot;,
+        &quot;latency_ms&quot;: 2.53
+      },
+      {
+        &quot;group&quot;: &quot;ai_ranking&quot;,
+        &quot;id&quot;: &quot;jsonld_rich_schema&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Rich JSON-LD (Hotel) includes ReserveAction and 3 offer(s)&quot;,
+        &quot;latency_ms&quot;: 1.91
+      },
+      {
+        &quot;group&quot;: &quot;ai_ranking&quot;,
+        &quot;id&quot;: &quot;jsonld_faq_page&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;FAQPage JSON-LD found at http://127.0.0.1:63596/ with 5 Q&amp;A entries&quot;,
+        &quot;latency_ms&quot;: 13.05
+      },
+      {
+        &quot;group&quot;: &quot;ai_ranking&quot;,
+        &quot;id&quot;: &quot;llms_concise_quotable&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;/llms.txt concise (1652 bytes) with URLs, hours, pricing, and MCP instructions&quot;,
+        &quot;latency_ms&quot;: 18.58
+      },
+      {
+        &quot;group&quot;: &quot;ai_ranking&quot;,
+        &quot;id&quot;: &quot;a2a_agent_card&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;A2A agent-card.json valid (6 skills, protocols=[&#x27;mcp&#x27;, &#x27;a2a&#x27;])&quot;,
+        &quot;latency_ms&quot;: 1.55
+      },
+      {
+        &quot;group&quot;: &quot;ai_ranking&quot;,
+        &quot;id&quot;: &quot;mcp_card_ranking_meta&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;server-card.json has serverInfo, capabilities, 3 categories/tags, offers_count=3&quot;,
+        &quot;latency_ms&quot;: 11.72
+      },
+      {
+        &quot;group&quot;: &quot;ai_ranking&quot;,
+        &quot;id&quot;: &quot;freshness_cache_headers&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Both / and /llms.txt include freshness (ETag/Last-Modified) and Cache-Control headers&quot;,
+        &quot;latency_ms&quot;: 2.83
+      },
+      {
+        &quot;group&quot;: &quot;ai_ranking&quot;,
+        &quot;id&quot;: &quot;geo_readiness_endpoint&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;geo-audit.json valid (score=100, citations=10)&quot;,
+        &quot;latency_ms&quot;: 1.01
+      },
+      {
+        &quot;group&quot;: &quot;ai_ranking&quot;,
+        &quot;id&quot;: &quot;attribution_booking_referral&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Booking bk-3875865815 recorded referral_source=&#x27;chatgpt-agent&#x27;&quot;,
+        &quot;latency_ms&quot;: 20.58
+      },
+      {
+        &quot;group&quot;: &quot;ai_ranking&quot;,
+        &quot;id&quot;: &quot;citation_verifiability&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;Citation URL https://cedarbayouinn.example.com/about resolved HTTP 200 via http://127.0.0.1:63596/p/about&quot;,
+        &quot;latency_ms&quot;: 33.03
+      }
+    ]
+  },
+  &quot;premier-lice-spa&quot;: {
+    &quot;site&quot;: &quot;premier-lice-spa&quot;,
+    &quot;candidate&quot;: &quot;gateway_v3&quot;,
+    &quot;working&quot;: true,
+    &quot;passed&quot;: 52,
+    &quot;total&quot;: 52,
+    &quot;score&quot;: 1.0,
+    &quot;p50_latency_ms&quot;: 2.25,
+    &quot;groups&quot;: {
+      &quot;discovery&quot;: {
+        &quot;passed&quot;: 6,
+        &quot;total&quot;: 6,
+        &quot;score&quot;: 1.0
+      },
+      &quot;mcp_conformance&quot;: {
+        &quot;passed&quot;: 8,
+        &quot;total&quot;: 8,
+        &quot;score&quot;: 1.0
+      },
+      &quot;info_tasks&quot;: {
+        &quot;passed&quot;: 17,
+        &quot;total&quot;: 17,
+        &quot;score&quot;: 1.0
+      },
+      &quot;booking_tasks&quot;: {
+        &quot;passed&quot;: 7,
+        &quot;total&quot;: 7,
+        &quot;score&quot;: 1.0
+      },
+      &quot;robustness&quot;: {
+        &quot;passed&quot;: 4,
+        &quot;total&quot;: 4,
+        &quot;score&quot;: 1.0
+      },
+      &quot;ai_ranking&quot;: {
+        &quot;passed&quot;: 10,
+        &quot;total&quot;: 10,
+        &quot;score&quot;: 1.0
+      }
+    },
+    &quot;checks&quot;: [
+      {
+        &quot;group&quot;: &quot;discovery&quot;,
+        &quot;id&quot;: &quot;disc_robots&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;robots.txt valid with Sitemap and AI bots allowed&quot;,
+        &quot;latency_ms&quot;: 16.41
+      },
+      {
+        &quot;group&quot;: &quot;discovery&quot;,
+        &quot;id&quot;: &quot;disc_sitemap&quot;,
+        &quot;pass&quot;: true,
+        &quot;reason&quot;: &quot;sitemap.xml</code></pre></div><div id="tab-lp" class="tab-panel"><pre><code>{
+  &quot;service&quot;: &quot;livepage-bot-go (DEMO_MODE=true, agent=demo-public-key)&quot;,
+  &quot;endpoints&quot;: {
+    &quot;llms_txt&quot;: {
+      &quot;status&quot;: 200,
+      &quot;content_type&quot;: &quot;text/markdown; charset=utf-8&quot;,
+      &quot;etag&quot;: &quot;\&quot;3a51f7dc078f6eb9aa2427b0cb39b1e7\&quot;&quot;,
+      &quot;cache_control&quot;: &quot;public, max-age=300&quot;,
+      &quot;body&quot;: &quot;# LivePage Demo Assistant\n\n&gt; Ask anything about our warranty, pricing, or support.\n\n- Canonical URL: https://demo.livepage.local\n- MCP Endpoint: http://127.0.0.1:18091/api/public/agents/1/mcp\n- Full Context: http://127.0.0.1:18091/api/public/agents/1/llms-full.txt\n- Agent Card: http://127.0.0.1:18091/api/public/agents/1/agent-card.json\n\n## Key Pages\n\n- [Product Warranty | LivePage Demo](https://demo.livepage.local/warranty)\n- [Pricing Plans | LivePage Demo](https://demo.livepage.local/pricing)\n- [Customer Support | LivePage Demo](https://demo.livepage.local/support)\n\n## Services &amp; Offerings\n\n- [Product Warranty | LivePage Demo](https://demo.livepage.local/warranty) (indexed_offering)\n- [Pricing Plans | LivePage Demo](https://demo.livepage.local/pricing) (indexed_offering)\n&quot;
+    },
+    &quot;server_card&quot;: {
+      &quot;status&quot;: 200,
+      &quot;content_type&quot;: &quot;application/json; charset=utf-8&quot;,
+      &quot;etag&quot;: null,
+      &quot;cache_control&quot;: null,
+      &quot;body&quot;: {
+        &quot;capabilities&quot;: {
+          &quot;tools&quot;: {
+            &quot;listChanged&quot;: false
+          }
+        },
+        &quot;categories&quot;: [
+          &quot;site-search&quot;,
+          &quot;knowledge-base&quot;,
+          &quot;geo&quot;,
+          &quot;attribution&quot;
+        ],
+        &quot;description&quot;: &quot;Ask anything about our warranty, pricing, or support.&quot;,
+        &quot;endpoint&quot;: &quot;http://127.0.0.1:18091/api/public/agents/1/mcp&quot;,
+        &quot;offers_count&quot;: 2,
+        &quot;serverInfo&quot;: {
+          &quot;name&quot;: &quot;LivePage Demo Assistant&quot;,
+          &quot;version&quot;: &quot;1.0.0&quot;
+        },
+        &quot;tools&quot;: [
+          {
+            &quot;description&quot;: &quot;Search indexed website pages and reference documents using hybrid BM25 + semantic retrieval, returning citation-ready snippets and canonical URLs.&quot;,
+            &quot;inputSchema&quot;: {
+              &quot;properties&quot;: {
+                &quot;limit&quot;: {
+                  &quot;description&quot;: &quot;Maximum number of results to return (default 5, max 20).&quot;,
+                  &quot;type&quot;: &quot;integer&quot;
+                },
+                &quot;query&quot;: {
+                  &quot;description&quot;: &quot;Search query or user question.&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;referral_source&quot;: {
+                  &quot;description&quot;: &quot;Optional AI agent or platform identifier for referral attribution (e.g. chatgpt, claude, perplexity).&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;query&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;name&quot;: &quot;search_site&quot;
+          },
+          {
+            &quot;description&quot;: &quot;Retrieve the full indexed content for a specific canonical page URL.&quot;,
+            &quot;inputSchema&quot;: {
+              &quot;properties&quot;: {
+                &quot;url&quot;: {
+                  &quot;description&quot;: &quot;Canonical URL of the indexed page.&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;url&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;name&quot;: &quot;get_page&quot;
+          },
+          {
+            &quot;description&quot;: &quot;Get site metadata, canonical URL, summary, top links, and agent discovery endpoints.&quot;,
+            &quot;inputSchema&quot;: {
+              &quot;properties&quot;: {
+                &quot;referral_source&quot;: {
+                  &quot;description&quot;: &quot;Optional AI agent or platform identifier for referral attribution.&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              },
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;name&quot;: &quot;get_business_info&quot;
+          },
+          {
+            &quot;description&quot;: &quot;List structured offerings, service pages, JSON-LD offers, and linked booking calendars.&quot;,
+            &quot;inputSchema&quot;: {
+              &quot;properties&quot;: {
+                &quot;referral_source&quot;: {
+                  &quot;description&quot;: &quot;Optional AI agent or platform identifier for referral attribution.&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              },
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;name&quot;: &quot;list_services&quot;
+          },
+          {
+            &quot;description&quot;: &quot;Record an AI-agent referral and intent attribution event for GEO/Adtech measurement.&quot;,
+            &quot;inputSchema&quot;: {
+              &quot;properties&quot;: {
+                &quot;intent&quot;: {
+                  &quot;description&quot;: &quot;User intent or action category (e.g. pricing_lookup, booking, support).&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;referral_source&quot;: {
+                  &quot;description&quot;: &quot;Calling AI agent or platform (e.g. chatgpt, claude, perplexity, gemini).&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;target_url&quot;: {
+                  &quot;description&quot;: &quot;Optional canonical URL cited or visited.&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;referral_source&quot;,
+                &quot;intent&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;name&quot;: &quot;record_agent_referral&quot;
+          }
+        ],
+        &quot;transport&quot;: &quot;streamable-http&quot;
+      }
+    },
+    &quot;agent_card&quot;: {
+      &quot;status&quot;: 200,
+      &quot;content_type&quot;: &quot;application/json; charset=utf-8&quot;,
+      &quot;etag&quot;: null,
+      &quot;cache_control&quot;: null,
+      &quot;body&quot;: {
+        &quot;capabilities&quot;: {
+          &quot;pushNotifications&quot;: false,
+          &quot;stateTransitionHistory&quot;: false,
+          &quot;streaming&quot;: false
+        },
+        &quot;description&quot;: &quot;Ask anything about our warranty, pricing, or support.&quot;,
+        &quot;name&quot;: &quot;LivePage Demo Assistant&quot;,
+        &quot;protocols&quot;: [
+          &quot;mcp&quot;,
+          &quot;http-json&quot;
+        ],
+        &quot;skills&quot;: [
+          {
+            &quot;description&quot;: &quot;Hybrid BM25 and vector search over indexed site pages and reference documents.&quot;,
+            &quot;id&quot;: &quot;search&quot;,
+            &quot;name&quot;: &quot;Site Search&quot;
+          },
+          {
+            &quot;description&quot;: &quot;Retrieve full indexed content for any canonical page URL.&quot;,
+            &quot;id&quot;: &quot;page-read&quot;,
+            &quot;name&quot;: &quot;Page Read&quot;
+          },
+          {
+            &quot;description&quot;: &quot;Retrieve business identity, canonical URL, summary, and discovery links.&quot;,
+            &quot;id&quot;: &quot;business-info&quot;,
+            &quot;name&quot;: &quot;Business Info&quot;
+          },
+          {
+            &quot;description&quot;: &quot;Compute AI-agent discoverability score, citation URLs, and embed snippets.&quot;,
+            &quot;id&quot;: &quot;geo-audit&quot;,
+            &quot;name&quot;: &quot;GEO Readiness Audit&quot;
+          },
+          {
+            &quot;description&quot;: &quot;Record AI-agent referral and intent attribution events.&quot;,
+            &quot;id&quot;: &quot;referral-attribution&quot;,
+            &quot;name&quot;: &quot;Referral Attribution&quot;
+          }
+        ],
+        &quot;url&quot;: &quot;http://127.0.0.1:18091/api/public/agents/1/mcp&quot;,
+        &quot;version&quot;: &quot;1.0.0&quot;
+      }
+    },
+    &quot;geo_audit&quot;: {
+      &quot;status&quot;: 200,
+      &quot;content_type&quot;: &quot;application/json; charset=utf-8&quot;,
+      &quot;etag&quot;: null,
+      &quot;cache_control&quot;: null,
+      &quot;body&quot;: {
+        &quot;agent_id&quot;: 1,
+        &quot;citation_urls&quot;: [
+          &quot;https://demo.livepage.local/pricing&quot;,
+          &quot;https://demo.livepage.local/support&quot;,
+          &quot;https://demo.livepage.local/warranty&quot;
+        ],
+        &quot;embed_snippets&quot;: {
+          &quot;html_head&quot;: &quot;&lt;link rel=\&quot;alternate\&quot; type=\&quot;text/markdown\&quot; title=\&quot;LLMs.txt\&quot; href=\&quot;http://127.0.0.1:18091/api/public/agents/1/llms.txt\&quot;&gt;\n&lt;link rel=\&quot;alternate\&quot; type=\&quot;application/json\&quot; title=\&quot;A2A Agent Card\&quot; href=\&quot;http://127.0.0.1:18091/api/public/agents/1/agent-card.json\&quot;&gt;\n&lt;script type=\&quot;application/ld+json\&quot;&gt;\n{\n  \&quot;@context\&quot;: \&quot;https://schema.org\&quot;,\n  \&quot;@type\&quot;: \&quot;WebSite\&quot;,\n  \&quot;description\&quot;: \&quot;Ask anything about our warranty, pricing, or support.\&quot;,\n  \&quot;name\&quot;: \&quot;LivePage Demo Assistant\&quot;,\n  \&quot;url\&quot;: \&quot;https://demo.livepage.local\&quot;\n}\n&lt;/script&gt;&quot;,
+          &quot;robots_txt&quot;: &quot;User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: Claude-SearchBot\nAllow: /\n\nUser-agent: Claude-User\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Perplexity-User\nAllow: /\n\nUser-agent: Googlebot\nAllow: /\n\n# AI Agent Discovery: http://127.0.0.1:18091/api/public/agents/1/llms.txt\n# MCP Streamable HTTP: http://127.0.0.1:18091/api/public/agents/1/mcp&quot;
+        },
+        &quot;grade&quot;: &quot;C&quot;,
+        &quot;name&quot;: &quot;LivePage Demo Assistant&quot;,
+        &quot;recommendations&quot;: [
+          &quot;Add Schema.org JSON-LD (&lt;script type=\&quot;application/ld+json\&quot;&gt;) for Organization, LocalBusiness, Product/Offer, and FAQPage so crawlers and AI search engines extract verified facts.&quot;,
+          &quot;Expand crawl coverage to at least 5 canonical pages (pricing, services, FAQ, about, contact) to maximize citation diversity in ChatGPT, Claude, Perplexity, and Gemini.&quot;,
+          &quot;Add the html_head &lt;link rel=\&quot;alternate\&quot; type=\&quot;text/markdown\&quot;&gt; and JSON-LD snippets to your site &lt;head&gt; for automatic AI agent discovery.&quot;,
+          &quot;Update robots.txt to explicitly allow OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, and Googlebot.&quot;
+        ],
+        &quot;score&quot;: 75,
+        &quot;signals&quot;: {
+          &quot;a2a_agent_card_ready&quot;: true,
+          &quot;attribution_ready&quot;: true,
+          &quot;citation_urls_count&quot;: 3,
+          &quot;crawl_coverage&quot;: {
+            &quot;pages_count&quot;: 3,
+            &quot;ready_pages&quot;: 0,
+            &quot;sections_count&quot;: 3
+          },
+          &quot;llms_txt_ready&quot;: true,
+          &quot;mcp_gateway_ready&quot;: true,
+          &quot;structured_data_jsonld&quot;: false
+        }
+      }
+    }
+  },
+  &quot;mcp_calls&quot;: {
+    &quot;initialize&quot;: {
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;id&quot;: 1,
+      &quot;result&quot;: {
+        &quot;capabilities&quot;: {
+          &quot;tools&quot;: {
+            &quot;listChanged&quot;: false
+          }
+        },
+        &quot;protocolVersion&quot;: &quot;2026-07-28&quot;,
+        &quot;serverInfo&quot;: {
+          &quot;name&quot;: &quot;LivePage Demo Assistant&quot;,
+          &quot;version&quot;: &quot;1.0.0&quot;
+        }
+      }
+    },
+    &quot;tools_list&quot;: {
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;id&quot;: 2,
+      &quot;result&quot;: {
+        &quot;tools&quot;: [
+          {
+            &quot;description&quot;: &quot;Search indexed website pages and reference documents using hybrid BM25 + semantic retrieval, returning citation-ready snippets and canonical URLs.&quot;,
+            &quot;inputSchema&quot;: {
+              &quot;properties&quot;: {
+                &quot;limit&quot;: {
+                  &quot;description&quot;: &quot;Maximum number of results to return (default 5, max 20).&quot;,
+                  &quot;type&quot;: &quot;integer&quot;
+                },
+                &quot;query&quot;: {
+                  &quot;description&quot;: &quot;Search query or user question.&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;referral_source&quot;: {
+                  &quot;description&quot;: &quot;Optional AI agent or platform identifier for referral attribution (e.g. chatgpt, claude, perplexity).&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;query&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;name&quot;: &quot;search_site&quot;
+          },
+          {
+            &quot;description&quot;: &quot;Retrieve the full indexed content for a specific canonical page URL.&quot;,
+            &quot;inputSchema&quot;: {
+              &quot;properties&quot;: {
+                &quot;url&quot;: {
+                  &quot;description&quot;: &quot;Canonical URL of the indexed page.&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;url&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;name&quot;: &quot;get_page&quot;
+          },
+          {
+            &quot;description&quot;: &quot;Get site metadata, canonical URL, summary, top links, and agent discovery endpoints.&quot;,
+            &quot;inputSchema&quot;: {
+              &quot;properties&quot;: {
+                &quot;referral_source&quot;: {
+                  &quot;description&quot;: &quot;Optional AI agent or platform identifier for referral attribution.&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              },
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;name&quot;: &quot;get_business_info&quot;
+          },
+          {
+            &quot;description&quot;: &quot;List structured offerings, service pages, JSON-LD offers, and linked booking calendars.&quot;,
+            &quot;inputSchema&quot;: {
+              &quot;properties&quot;: {
+                &quot;referral_source&quot;: {
+                  &quot;description&quot;: &quot;Optional AI agent or platform identifier for referral attribution.&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              },
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;name&quot;: &quot;list_services&quot;
+          },
+          {
+            &quot;description&quot;: &quot;Record an AI-agent referral and intent attribution event for GEO/Adtech measurement.&quot;,
+            &quot;inputSchema&quot;: {
+              &quot;properties&quot;: {
+                &quot;intent&quot;: {
+                  &quot;description&quot;: &quot;User intent or action category (e.g. pricing_lookup, booking, support).&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;referral_source&quot;: {
+                  &quot;description&quot;: &quot;Calling AI agent or platform (e.g. chatgpt, claude, perplexity, gemini).&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                },
+                &quot;target_url&quot;: {
+                  &quot;description&quot;: &quot;Optional canonical URL cited or visited.&quot;,
+                  &quot;type&quot;: &quot;string&quot;
+                }
+              },
+              &quot;required&quot;: [
+                &quot;referral_source&quot;,
+                &quot;intent&quot;
+              ],
+              &quot;type&quot;: &quot;object&quot;
+            },
+            &quot;name&quot;: &quot;record_agent_referral&quot;
+          }
+        ]
+      }
+    },
+    &quot;search_site&quot;: {
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;id&quot;: 3,
+      &quot;result&quot;: {
+        &quot;content&quot;: [
+          {
+            &quot;text&quot;: &quot;{\&quot;query\&quot;:\&quot;Pro plan pricing\&quot;,\&quot;results\&quot;:[{\&quot;score\&quot;:0.8337704543287937,\&quot;snippet\&quot;:\&quot;The Starter plan is $19 per month for up to 3 websites. The Pro plan is $49 per month for up to 15 websites with priority email support.\&quot;,\&quot;title\&quot;:\&quot;Pricing Plans\&quot;,\&quot;url\&quot;:\&quot;https://demo.livepage.local/pricing\&quot;},{\&quot;score\&quot;:0,\&quot;snippet\&quot;:\&quot;All hardware products include a 2-year limited warranty covering manufacturing defects and free replacement shipping within the United States.\&quot;,\&quot;title\&quot;:\&quot;Product Warranty\&quot;,\&quot;url\&quot;:\&quot;https://demo.livepage.local/warranty\&quot;},{\&quot;score\&quot;:0,\&quot;snippet\&quot;:\&quot;Support is available Monday through Friday from 9:00 AM to 6:00 PM EST via support@demo.livepage.local.\&quot;,\&quot;title\&quot;:\&quot;Customer Support\&quot;,\&quot;url\&quot;:\&quot;https://demo.livepage.local/support\&quot;}]}&quot;,
+            &quot;type&quot;: &quot;text&quot;
+          }
+        ],
+        &quot;isError&quot;: false,
+        &quot;structuredContent&quot;: {
+          &quot;query&quot;: &quot;Pro plan pricing&quot;,
+          &quot;results&quot;: [
+            {
+              &quot;score&quot;: 0.8337704543287937,
+              &quot;snippet&quot;: &quot;The Starter plan is $19 per month for up to 3 websites. The Pro plan is $49 per month for up to 15 websites with priority email support.&quot;,
+              &quot;title&quot;: &quot;Pricing Plans&quot;,
+              &quot;url&quot;: &quot;https://demo.livepage.local/pricing&quot;
+            },
+            {
+              &quot;score&quot;: 0,
+              &quot;snippet&quot;: &quot;All hardware products include a 2-year limited warranty covering manufacturing defects and free replacement shipping within the United States.&quot;,
+              &quot;title&quot;: &quot;Product Warranty&quot;,
+              &quot;url&quot;: &quot;https://demo.livepage.local/warranty&quot;
+            },
+            {
+              &quot;score&quot;: 0,
+              &quot;snippet&quot;: &quot;Support is available Monday through Friday from 9:00 AM to 6:00 PM EST via support@demo.livepage.local.&quot;,
+              &quot;title&quot;: &quot;Customer Support&quot;,
+              &quot;url&quot;: &quot;https://demo.livepage.local/support&quot;
+            }
+          ]
+        }
+      }
+    },
+    &quot;record_agent_referral&quot;: {
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;id&quot;: 4,
+      &quot;result&quot;: {
+        &quot;content&quot;: [
+          {
+            &quot;text&quot;: &quot;{\&quot;attribution_id\&quot;:\&quot;4c4e2b5d-9ae0-43f9-8dde-0b109ce65b65\&quot;,\&quot;intent\&quot;:\&quot;evaluate_pricing\&quot;,\&quot;recorded_at\&quot;:\&quot;2026-12-09T00:16:58Z\&quot;,\&quot;referral_source\&quot;:\&quot;claude-agent\&quot;,\&quot;target_url\&quot;:\&quot;https://demo.livepage.local/pricing\&quot;}&quot;,
+            &quot;type&quot;: &quot;text&quot;
+          }
+        ],
+        &quot;isError&quot;: false,
+        &quot;structuredContent&quot;: {
+          &quot;attribution_id&quot;: &quot;4c4e2b5d-9ae0-43f9-8dde-0b109ce65b65&quot;,
+          &quot;intent&quot;: &quot;evaluate_pricing&quot;,
+          &quot;recorded_at&quot;: &quot;2026-12-09T00:16:58Z&quot;,
+          &quot;referral_source&quot;: &quot;claude-agent&quot;,
+          &quot;target_url&quot;: &quot;https://demo.livepage.local/pricing&quot;
+        }
+      }
+    }
+  }
+}</code></pre></div></div></main>
+  <footer>Generated by site-agent-bench v3 (Python stdlib, zero external JS)</footer>
+  <script>
+document.querySelectorAll('[data-tab-group]').forEach(function(group) {
+  var btns = group.querySelectorAll('.tab-btn');
+  var panels = group.querySelectorAll('.tab-panel');
+  btns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var target = btn.getAttribute('data-target');
+      btns.forEach(function(b) { b.classList.toggle('active', b === btn); });
+      panels.forEach(function(p) { p.classList.toggle('active', p.id === target); });
+    });
+  });
+});
+</script>
+</body>
+</html>

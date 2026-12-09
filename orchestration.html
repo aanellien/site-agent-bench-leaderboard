@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orchestration — site-agent-bench v3</title>
+  <style>
+:root {
+  --bg: #0b1020;
+  --panel: #12192e;
+  --panel-2: #18223d;
+  --border: #27345a;
+  --text: #e6ecff;
+  --muted: #98a6c9;
+  --accent: #5eead4;
+  --accent-2: #60a5fa;
+  --pass: #34d399;
+  --fail: #f87171;
+  --warn: #fbbf24;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(18, 25, 46, 0.92);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+}
+.nav-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.2px; color: var(--accent); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; }
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+}
+nav a:hover, nav a.active { color: var(--text); background: var(--panel-2); border-color: var(--border); }
+main { max-width: 1200px; margin: 0 auto; padding: 28px 20px 64px; }
+h1 { margin: 0 0 8px; font-size: 1.8rem; }
+h2 { margin: 28px 0 12px; font-size: 1.25rem; color: var(--accent-2); }
+p.sub { color: var(--muted); margin: 0 0 22px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.card .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.card .val { font-size: 1.55rem; font-weight: 700; margin-top: 4px; color: var(--accent); }
+.table-wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; background: var(--panel-2); }
+tr:last-child td { border-bottom: none; }
+.badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+.badge.pass { background: rgba(52, 211, 153, 0.16); color: var(--pass); }
+.badge.fail { background: rgba(248, 113, 113, 0.16); color: var(--fail); }
+.badge.geo { background: rgba(94, 234, 212, 0.14); color: var(--accent); border: 1px solid rgba(94, 234, 212, 0.3); }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.tab-btn {
+  background: var(--panel);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.tab-btn.active { background: var(--panel-2); color: var(--text); border-color: var(--accent-2); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+pre {
+  background: #070b16;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  overflow-x: auto;
+  font-size: 0.83rem;
+  color: #cbd5f5;
+}
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 20px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+  <header><div class="nav-wrap"><a class="brand" href="index.html">site-agent-bench v3</a><nav><a href="index.html" class="">Overall Leaderboard</a><a href="site-cedar-bayou-inn.html" class="">cedar-bayou-inn</a><a href="site-premier-lice-spa.html" class="">premier-lice-spa</a><a href="harnesses.html" class="">Harnesses &amp; GEO</a><a href="orchestration.html" class="active">Orchestration</a></nav></div></header>
+  <main><h1>Multi-Agent Orchestration</h1><p class="sub">Agydra Flash orchestration log across research, implementation, and verification phases.</p><div class="table-wrap"><table><thead><tr><th>Agent</th><th>Phase / Task</th><th>Status</th><th>Summary</th></tr></thead><tbody><tr><td>agydra-flash (advice)</td><td>Research: site-agent-bench &amp; site-bot-bench</td><td><span class="badge pass">ok</span></td><td>Surveyed both benchmark repos, worktrees h1..h4, leaderboard standings (gateway_v2 42/42 &amp; 40/40; adaptive_reasoned_v2 96.5% at $0.70/1k), and identified GEO/AI-ranking and HTML dashboard gaps.</td></tr><tr><td>agydra-flash (advice)</td><td>Research: livepage repos (Go + Django + Next.js)</td><td><span class="badge pass">ok</span></td><td>Audited livepage-bot-go, livepageaibackend, livepageaifrontend, livepagebackend, and livepagefrontend; found crawler &lt;script&gt; stripping drops JSON-LD and no /llms.txt, MCP, or GEO ranking endpoints existed.</td></tr><tr><td>orchestrator</td><td>Architecture &amp; Worktree Dispatch</td><td><span class="badge pass">ok</span></td><td>Designed coordinated upgrades for site-agent-bench (Harness v3 with 10 deterministic ai_ranking GEO/attribution checks + gateway_v3 + static HTML dashboard) and livepage-bot-go (JSON-LD crawler extraction + /llms.txt, /llms-full.txt, /server-card.json, /agent-card.json, /geo-audit, and Streamable HTTP /mcp), and created isolated Git worktrees.</td></tr><tr><td>agydra-flash (implement)</td><td>Implement: site-agent-bench Harness v3 + gateway_v3 + HTML dashboard</td><td><span class="badge pass">ok</span></td><td>Added 10 ai_ranking checks, gateway_v3 (Schema.org OfferCatalog + FAQPage, concise /llms.txt, A2A agent-card, upgraded MCP server-card, ETag/Cache-Control, /geo-audit.json, referral_source attribution), and bench.py board --all --html; verified gateway_v3 52/52 on premier-lice-spa and 50/50 on cedar-bayou-inn.</td></tr><tr><td>agydra-flash (implement)</td><td>Implement: livepage-bot-go JSON-LD + MCP Gateway + GEO Ranking</td><td><span class="badge pass">ok</span></td><td>Added JSON-LD extraction in internal/crawler/crawler.go and public agentic discovery + GEO/adtech endpoints in internal/api/agent_geo.go (/llms.txt, /llms-full.txt, /server-card.json, /agent-card.json, /geo-audit, /mcp with referral attribution); all Go packages passed go test.</td></tr><tr><td>orchestrator</td><td>Independent Verification, Live Capture &amp; GitHub Publishing</td><td><span class="badge pass">ok</span></td><td>Independently ran site-agent-bench checks (gateway_v3 102/102, 20/20 AI Ranking), WSL Go 1.22.2 go test -count=1 ./... and go vet ./..., captured live DEMO_MODE HTTP/MCP responses from livepage-bot-go, merged worktrees, pushed to GitHub, and published live HTML dashboard.</td></tr></tbody></table></div><h2>Raw Orchestration Log</h2><pre><code>{
+  &quot;run_date&quot;: &quot;2026-12-09&quot;,
+  &quot;orchestrator&quot;: &quot;Antigravity (planning, architecture, review, verification, release)&quot;,
+  &quot;assistant&quot;: &quot;Agydra Flash (gemini-4-hydrogen-medium via multi-agent-cli)&quot;,
+  &quot;steps&quot;: [
+    {
+      &quot;agent&quot;: &quot;agydra-flash (advice)&quot;,
+      &quot;phase&quot;: &quot;Research: site-agent-bench &amp; site-bot-bench&quot;,
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;duration_seconds&quot;: 158.91,
+      &quot;summary&quot;: &quot;Surveyed both benchmark repos, worktrees h1..h4, leaderboard standings (gateway_v2 42/42 &amp; 40/40; adaptive_reasoned_v2 96.5% at $0.70/1k), and identified GEO/AI-ranking and HTML dashboard gaps.&quot;
+    },
+    {
+      &quot;agent&quot;: &quot;agydra-flash (advice)&quot;,
+      &quot;phase&quot;: &quot;Research: livepage repos (Go + Django + Next.js)&quot;,
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;duration_seconds&quot;: 224.3,
+      &quot;summary&quot;: &quot;Audited livepage-bot-go, livepageaibackend, livepageaifrontend, livepagebackend, and livepagefrontend; found crawler &lt;script&gt; stripping drops JSON-LD and no /llms.txt, MCP, or GEO ranking endpoints existed.&quot;
+    },
+    {
+      &quot;agent&quot;: &quot;orchestrator&quot;,
+      &quot;phase&quot;: &quot;Architecture &amp; Worktree Dispatch&quot;,
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;summary&quot;: &quot;Designed coordinated upgrades for site-agent-bench (Harness v3 with 10 deterministic ai_ranking GEO/attribution checks + gateway_v3 + static HTML dashboard) and livepage-bot-go (JSON-LD crawler extraction + /llms.txt, /llms-full.txt, /server-card.json, /agent-card.json, /geo-audit, and Streamable HTTP /mcp), and created isolated Git worktrees.&quot;
+    },
+    {
+      &quot;agent&quot;: &quot;agydra-flash (implement)&quot;,
+      &quot;phase&quot;: &quot;Implement: site-agent-bench Harness v3 + gateway_v3 + HTML dashboard&quot;,
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;duration_seconds&quot;: 232.33,
+      &quot;summary&quot;: &quot;Added 10 ai_ranking checks, gateway_v3 (Schema.org OfferCatalog + FAQPage, concise /llms.txt, A2A agent-card, upgraded MCP server-card, ETag/Cache-Control, /geo-audit.json, referral_source attribution), and bench.py board --all --html; verified gateway_v3 52/52 on premier-lice-spa and 50/50 on cedar-bayou-inn.&quot;
+    },
+    {
+      &quot;agent&quot;: &quot;agydra-flash (implement)&quot;,
+      &quot;phase&quot;: &quot;Implement: livepage-bot-go JSON-LD + MCP Gateway + GEO Ranking&quot;,
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;duration_seconds&quot;: 229.78,
+      &quot;summary&quot;: &quot;Added JSON-LD extraction in internal/crawler/crawler.go and public agentic discovery + GEO/adtech endpoints in internal/api/agent_geo.go (/llms.txt, /llms-full.txt, /server-card.json, /agent-card.json, /geo-audit, /mcp with referral attribution); all Go packages passed go test.&quot;
+    },
+    {
+      &quot;agent&quot;: &quot;orchestrator&quot;,
+      &quot;phase&quot;: &quot;Independent Verification, Live Capture &amp; GitHub Publishing&quot;,
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;summary&quot;: &quot;Independently ran site-agent-bench checks (gateway_v3 102/102, 20/20 AI Ranking), WSL Go 1.22.2 go test -count=1 ./... and go vet ./..., captured live DEMO_MODE HTTP/MCP responses from livepage-bot-go, merged worktrees, pushed to GitHub, and published live HTML dashboard.&quot;
+    }
+  ]
+}
+</code></pre></main>
+  <footer>Generated by site-agent-bench v3 (Python stdlib, zero external JS)</footer>
+  <script>
+document.querySelectorAll('[data-tab-group]').forEach(function(group) {
+  var btns = group.querySelectorAll('.tab-btn');
+  var panels = group.querySelectorAll('.tab-panel');
+  btns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var target = btn.getAttribute('data-target');
+      btns.forEach(function(b) { b.classList.toggle('active', b === btn); });
+      panels.forEach(function(p) { p.classList.toggle('active', p.id === target); });
+    });
+  });
+});
+</script>
+</body>
+</html>
